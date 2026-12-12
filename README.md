@@ -9,7 +9,7 @@
 - **为谁做**：重庆城市职业学院（`jw.cqcvc.edu.cn`）学生——本校使用**超星综合教学管理系统**，与 App 内置的正方/青果适配不兼容，无法开箱即用
 - **是什么**：`kind: independent` 独立教务插件，登录、课表、成绩等协议全部在插件内实现，**不改 APK**，可单独迭代、单独上架
 - **技术栈**：TypeScript → QuickJS 沙箱执行、教务 API v3 契约、**官方 SDK 3.6.1**（2026-10-14 起以最新套件 check / test / pack 全绿）、[plugin-starter-v3 开发套件](https://plugins.hidisiwa.xyz/developers)
-- **来源**：模板改造自官方 `mock-school`；接口协议来自 [cqcvc-api](https://github.com/roxyyn0304/cqcvc-api) 逆向文档
+- **来源**：模板改造自官方 `mock-school`；接口协议来自 [cqcvc-api](https://github.com/Luoning77/cqcvc-api) 逆向文档
 ## ✨ 功能特性
 
 ### 🎯 核心功能
@@ -44,7 +44,7 @@
 
 ### 安装（最简方式）
 
-1. 从 [Releases](https://github.com/roxyyn0304/cqcvc-eduplugin/releases) 页面下载 `.eduplugin` 安装包
+1. 从 [Releases](https://github.com/Luoning77/cqcvc-eduplugin/releases) 页面下载 `.eduplugin` 安装包
 2. 打开 App → 插件中心 → 右上角「⋯」→「导入、回滚与开发工具」，**打开「开发者模式」开关**
    - ⚠️ **必须开启**：Releases 下载的安装包由 GitHub Actions 构建，**没有官方签名认证**，开发者模式关闭时导入会报「签名无效或签名密钥未受信任」；插件中心菜单里的「从文件安装」走正式校验路径，同样会拒绝未签名包，**必须从「导入、回滚与开发工具」进入**。开关页脚也注明了「开发模式允许导入未签名的本地包，请仅使用可信来源」
 3. 在同一页面点「**导入适配包**」，选择刚下载的 `.eduplugin` 文件
@@ -61,7 +61,7 @@
 ### 源码构建（推荐）
 
 ```bash
-git clone https://github.com/roxyyn0304/cqcvc-eduplugin.git
+git clone https://github.com/Luoning77/cqcvc-eduplugin.git
 # 开发套件 plugin-starter-v3.zip（见「环境要求」）解压到当前目录后，将本仓库放入其 plugins/ 并命名为 cqcvc：
 unzip plugin-starter-v3.zip -d plugin-starter-v3
 cp -R cqcvc-eduplugin plugin-starter-v3/plugins/cqcvc
@@ -143,10 +143,10 @@ node tools/live-probe.mjs --analyze ./credentials.env
 
 ## 🙏 致谢
 
-- [cqcvc-api](https://github.com/roxyyn0304/cqcvc-api) 逆向接口文档——协议样本来源
+- [cqcvc-api](https://github.com/Luoning77/cqcvc-api) 逆向接口文档——协议样本来源
 - [znjhahaha/zhengfang-apk](https://github.com/znjhahaha/zhengfang-apk) App 本体与插件架构
 - [插件开发者文档](https://plugins.hidisiwa.xyz/developers) 与 plugin-starter-v3 开发套件
 
 ## 📄 License
 
-MIT © roxyyn0304，详见 [LICENSE](LICENSE)。
+MIT © Luoning77，详见 [LICENSE](LICENSE)。
