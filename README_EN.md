@@ -9,7 +9,7 @@
 - **Who it's for**: Students of Chongqing City Vocational College (`jw.cqcvc.edu.cn`), whose school runs the **Chaoxing Academic Management System** — incompatible with the app's built-in Zhengfang/Qingguo adapters, so it doesn't work out of the box
 - **What it is**: A `kind: independent` academic plugin that implements login, timetable, grades and all other protocols inside the plugin itself — **no APK modification**, independently iterable and publishable
 - **Tech stack**: TypeScript → QuickJS sandbox, academic API v3 contract, **official SDK 3.6.1** (check / test / pack all green under the latest kit since 2026-10-14), official [plugin-starter-v3 dev kit](https://plugins.hidisiwa.xyz/developers)
-- **Origins**: Scaffolded from the official `mock-school` template; protocol documented in [cqcvc-api](https://github.com/roxyyn0304/cqcvc-api) reverse-engineering notes
+- **Origins**: Scaffolded from the official `mock-school` template; protocol documented in [cqcvc-api](https://github.com/Luoning77/cqcvc-api) reverse-engineering notes
 ## ✨ Features
 
 ### 🎯 Core features
@@ -44,7 +44,7 @@
 
 ### Installation (easiest way)
 
-1. Download the `.eduplugin` package from the [Releases](https://github.com/roxyyn0304/cqcvc-eduplugin/releases) page
+1. Download the `.eduplugin` package from the [Releases](https://github.com/Luoning77/cqcvc-eduplugin/releases) page
 2. Open the App → Plugin Center → "⋯" (top-right) → "导入、回滚与开发工具" (Import, rollback & developer tools), and turn on the **"开发者模式" (Developer mode)** switch
    - ⚠️ **Required**: the Releases package is built by GitHub Actions and carries **no official signature**. With developer mode off, the import fails with "签名无效或签名密钥未受信任" (invalid or untrusted signature). The Plugin Center's "从文件安装" (Install from file) menu runs the strict verification path and rejects unsigned packages too — you must enter through "导入、回滚与开发工具". The switch footer states "开发模式允许导入未签名的本地包，请仅使用可信来源" (development mode allows importing unsigned local packages; use trusted sources only).
 3. On the same page, tap **"导入适配包" (Import adapter package)** and pick the downloaded `.eduplugin` file
@@ -62,7 +62,7 @@
 ### Build from source (recommended)
 
 ```bash
-git clone https://github.com/roxyyn0304/cqcvc-eduplugin.git
+git clone https://github.com/Luoning77/cqcvc-eduplugin.git
 # After unzipping plugin-starter-v3.zip (see Requirements) into the current directory, put this repo into its plugins/ as cqcvc:
 unzip plugin-starter-v3.zip -d plugin-starter-v3
 cp -R cqcvc-eduplugin plugin-starter-v3/plugins/cqcvc
@@ -141,10 +141,10 @@ The probe is strictly read-only (login + queries); output contains only status c
 
 ## 🙏 Acknowledgements
 
-- [cqcvc-api](https://github.com/roxyyn0304/cqcvc-api) reverse-engineering notes — protocol samples
+- [cqcvc-api](https://github.com/Luoning77/cqcvc-api) reverse-engineering notes — protocol samples
 - [znjhahaha/zhengfang-apk](https://github.com/znjhahaha/zhengfang-apk) — the host app and plugin architecture
 - [Plugin developer docs](https://plugins.hidisiwa.xyz/developers) and the plugin-starter-v3 dev kit
 
 ## 📄 License
 
-MIT © roxyyn0304, see [LICENSE](LICENSE).
+MIT © Luoning77, see [LICENSE](LICENSE).
