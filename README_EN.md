@@ -109,7 +109,6 @@ The plugin only talks to `jw.cqcvc.edu.cn`. Credentials never enter source, fixt
 
 ## Credits
 
-- [cqcvc-api](https://github.com/Luoning77/cqcvc-api) — reverse-engineered API documentation
 - [znjhahaha/zhengfang-apk](https://github.com/znjhahaha/zhengfang-apk) — the app itself and plugin architecture
 - [Plugin developer docs](https://plugins.hidisiwa.xyz/developers)
 

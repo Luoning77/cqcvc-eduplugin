@@ -109,7 +109,6 @@ node tools/live-probe.mjs --analyze ./credentials.env   # 只分析登录页加�
 
 ## 致谢
 
-- [cqcvc-api](https://github.com/Luoning77/cqcvc-api)——逆向接口文档
 - [znjhahaha/zhengfang-apk](https://github.com/znjhahaha/zhengfang-apk)——App 本体与插件架构
 - [插件开发者文档](https://plugins.hidisiwa.xyz/developers)
 
