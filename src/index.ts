@@ -226,6 +226,14 @@ const formatTermName=(v:string):string=>{
   return `${m[1]} 第${label}学期`;
 };
 
+const rawTermName=(v:string):string=>{
+  const m=/^(\d{4}-\d{4}) 第(.+)学期$/.exec(v.trim());
+  if(!m)return v;
+  const cn:Record<string,number>={'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9};
+  const n=cn[m[2]]??Number(m[2]);
+  return Number.isFinite(n)?`${m[1]}-${n}`:v;
+};
+
 const fetchTermItems=async(s:HostSdk):Promise<{ok:true;items:Term[]}|{ok:false;error:{code:ErrorCode;message:string}}>=>{
   let res:HttpResponse;
   try{res=await s.http({url:GRADES_FRAME,method:'GET',purpose:'query',headers:AJAX_HEADERS});}
@@ -242,7 +250,7 @@ const fetchTermItems=async(s:HostSdk):Promise<{ok:true;items:Term[]}|{ok:false;e
     const value=m[1].trim();
     if(/^\d{4}-\d{4}-\d+$/.test(value)&&!seen.has(value)){
       seen.add(value);
-      const term:Term={id:value,name:formatTermName(value)};
+      const term:Term={id:formatTermName(value),name:formatTermName(value)};
       const y=/^(\d{4})-(\d{4})-(\d+)$/.exec(value);
       if(y){term.year=Number(y[1]);term.semester=Math.min(12,Number(y[3]));}
       items.push(term);
@@ -306,15 +314,17 @@ export default {
       const curData=curR.payload?.data;
       const curStr=typeof curData==='string'?curData.trim():'';
       const items=list.items;
-      const currentId=(curStr&&items.some(t=>t.id===curStr))?curStr:(items[0]?.id||curStr);
+      const rawCurrent=curStr?rawTermName(curStr):'';
       const ids=items.map(t=>t.id).sort();
-      await s.state.set('cqcvc.currentTermId',currentId);
-      await s.state.set('cqcvc.termRange',[ids[0],ids[ids.length-1]]);
-      return ok<Terms>({items,currentId});
+      await s.state.set('cqcvc.currentTermId',rawCurrent||rawTermName(ids[0]||''));
+      await s.state.set('cqcvc.termRange',[rawTermName(ids[0]||''),rawTermName(ids[ids.length-1]||'')]);
+      const matched=rawCurrent?items.find(t=>rawTermName(t.id)===rawCurrent):undefined;
+      return ok<Terms>({items,currentId:matched?matched.id:(items[0]?.id||curStr)});
     },
     schedule:async(a,c,s)=>{
+      const requested=rawTermName(a.termId);
       const current=await s.state.get<string>('cqcvc.currentTermId');
-      if(current&&a.termId!==current){
+      if(current&&requested!==current){
         const mw=await s.state.get<number>('cqcvc.maxWeeks');
         return ok<Schedule>({termId:a.termId,entries:[],maxWeeks:mw&&mw>=1&&mw<=25?mw:16});
       }
@@ -419,13 +429,14 @@ export default {
       return ok<Schedule>({termId:a.termId,maxWeeks,entries});
     },
     calendar:async(a,c,s)=>{
+      const requested=rawTermName(a.termId);
       const current=await s.state.get<string>('cqcvc.currentTermId');
-      const isCurrent=!current||current===a.termId;
+      const isCurrent=!current||current===requested;
       let periods=PERIODS.map(p=>({number:p.number,start:p.start,end:p.end}));
       let startDate:string|undefined;
       try{
         const campus=await readCampusId(s);
-        const query=campus?`?xnxq=${encodeURIComponent(a.termId)}&role=&userId=&xqid=${encodeURIComponent(campus)}`:'';
+        const query=campus?`?xnxq=${encodeURIComponent(requested)}&role=&userId=&xqid=${encodeURIComponent(campus)}`:'';
         const res=await s.http({url:`${ORIGIN}/admin/api/getZclistByXnxq${query}`,method:'GET',purpose:'query',headers:AJAX_HEADERS});
         if(!pointsToLogin(res)&&res.status>=200&&res.status<300){
           const payload=JSON.parse(res.body);
@@ -461,7 +472,7 @@ export default {
       const pn=a.cursor?Math.max(1,Number(a.cursor)||1):1;
       const size=a.pageSize&&a.pageSize>0?Math.min(500,Math.floor(a.pageSize)):20;
       let start='';let end='';
-      if(a.termId){start=a.termId;end=a.termId;}
+      if(a.termId){const raw=rawTermName(a.termId);start=raw;end=raw;}
       else{
         const range=await s.state.get<[string,string]>('cqcvc.termRange');
         if(range&&range[0]&&range[1]){start=range[0];end=range[1];}
@@ -490,7 +501,7 @@ export default {
         const xf=String(row.xf??'').trim();if(xf)grade.credits=xf;
         const jd=String(row.jd??'').trim();if(jd)grade.gradePoint=jd;
         const kcxz=String(row.kcxz??'').trim();if(kcxz)grade.type=KCXZ[kcxz]??kcxz;
-        const xnxq=String(row.xnxq??'').trim();if(xnxq)grade.termId=xnxq;
+        const xnxq=String(row.xnxq??'').trim();if(xnxq)grade.termId=formatTermName(xnxq);
         const college=String(row.kkyxmc??'').trim();if(college)grade.college=college;
         items.push(grade);
         const hdxf=Number(String(row.hdxf??'').trim());

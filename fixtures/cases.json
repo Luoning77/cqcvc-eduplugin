@@ -323,18 +323,18 @@
       "ok": true,
       "data": {
         "items": [
-          {"id": "2026-2027-1", "name": "2026-2027 第一学期", "year": 2026, "semester": 1},
-          {"id": "2025-2026-2", "name": "2025-2026 第二学期", "year": 2025, "semester": 2},
-          {"id": "2025-2026-1", "name": "2025-2026 第一学期", "year": 2025, "semester": 1}
+          {"id": "2026-2027 第一学期", "name": "2026-2027 第一学期", "year": 2026, "semester": 1},
+          {"id": "2025-2026 第二学期", "name": "2025-2026 第二学期", "year": 2025, "semester": 2},
+          {"id": "2025-2026 第一学期", "name": "2025-2026 第一学期", "year": 2025, "semester": 1}
         ],
-        "currentId": "2026-2027-1"
+        "currentId": "2026-2027 第一学期"
       }
     }
   },
   {
     "name": "schedule-current-term",
     "operation": "study.schedule",
-    "args": {"termId": "2026-2027-1"},
+    "args": {"termId": "2026-2027 第一学期"},
     "http": [
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getCurrentPkZc",
@@ -580,7 +580,7 @@
     "expect": {
       "ok": true,
       "data": {
-        "termId": "2026-2027-1",
+        "termId": "2026-2027 第一学期",
         "maxWeeks": 18,
         "entries": [
           {"id": "e1", "name": "高等数学", "day": 1, "startPeriod": 1, "endPeriod": 2, "weeks": [4, 5, 9, 10, 11, 12, 13, 14], "teacher": "王老师", "location": "文华楼101"},
@@ -772,7 +772,7 @@
   {
     "name": "grades-page1",
     "operation": "study.grades",
-    "args": {"termId": "2026-2027-1"},
+    "args": {"termId": "2026-2027 第一学期"},
     "http": [
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/xsdQueryXscjList?fxbz=0&gridtype=jqgrid",
@@ -804,8 +804,8 @@
       "ok": true,
       "data": {
         "items": [
-          {"id": "g1", "name": "高等数学", "score": "85.0", "credits": "4.0", "gradePoint": "3.5", "type": "公共必修课", "termId": "2026-2027-1", "college": "基础教学部"},
-          {"id": "g2", "name": "大学英语", "score": "良好", "credits": "3.0", "type": "公共必修课", "termId": "2026-2027-1"}
+          {"id": "g1", "name": "高等数学", "score": "85.0", "credits": "4.0", "gradePoint": "3.5", "type": "公共必修课", "termId": "2026-2027 第一学期", "college": "基础教学部"},
+          {"id": "g2", "name": "大学英语", "score": "良好", "credits": "3.0", "type": "公共必修课", "termId": "2026-2027 第一学期"}
         ],
         "nextCursor": "2",
         "gradePointAverage": "3.42",
