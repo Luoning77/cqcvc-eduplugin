@@ -50,8 +50,8 @@
 3. 在同一页面点「**导入适配包**」，选择刚下载的 `.eduplugin` 文件
 4. 匹配到 `jw.cqcvc.edu.cn` 后，用学号密码登录
 
-> ✅ **当前状态（26.12.1 / API 3 / SDK 3.11.1）**：
-> - **2026-12-15 套件复验**：`doctor` · `check cqcvc`（**16 capabilities**）· `test cqcvc`（**32/32**）· `submit-check` · `pack` → `dist/local.cqcvc-26.12.1.eduplugin` 全绿。另注：套件自带的 `builtin.chaoxing_academic` 协议仍走 `/pkgl/xskb/queryKbForXsd` + `sdpkkbList`，对本校会命中已被封闭的排课模块，因此本插件必须保持独立适配。
+> ✅ **当前状态（26.12.2 / API 3 / SDK 3.11.1）**：
+> - **2026-12-15 套件复验**：`doctor` · `check cqcvc`（**16 capabilities**）· `test cqcvc`（**32/32**）· `submit-check` · `pack` → `dist/local.cqcvc-26.12.2.eduplugin` 全绿。另注：套件自带的 `builtin.chaoxing_academic` 协议仍走 `/pkgl/xskb/queryKbForXsd` + `sdpkkbList`，对本校会命中已被封闭的排课模块，因此本插件必须保持独立适配。
 > - **26.12.1 课表周次源修复（2026-12-15）**：排课模块 `/admin/pkgl/xskb/*`（含原 `sdpkkbList`、`queryKbForXsd`）现在对整个路径族返回 **400「Student Access Denied」**，旧逻辑拿不到周次就把所有课当成全学期。改为逐周调用 `getXsdSykb` 的 `zc` 参数取并集——真实账号实测 20 周并集与全量单元 **66/66 完全一致**，与已选课程查询 `sksjdd` 的周次 **29/29 逐条吻合**（含单双周、同格多教室、跨学期中途换教室）；离线用例 **32/32**（新增「逐周取数失败 → 全学期回退」1 条）。真机导入验收待做。
 > - **v1.1.0（2026-10-14）**：① **选课整组**——`catalog`←`listV2.mapsList`、`courses`←`listjxbDataV2.initData`、`sections`←`queryChildClassesV2.extend.zjxb`（无子班时即教学班自身）、`enrolled`←已选课程查询 `listYxkc`（实测 17 门）、`select`/`drop`←`xsdXkV2`/`xsdTkV2`（`purpose=mutation`，需用户确认）；② **真机实测修复合集**——登录为三跳链，补 `/frontend` 范围（宿主白名单曾拦下第三跳导致 NETWORK_RETRYABLE）、落地页 5xx 不再判失败、HTTP 403 单独映射 `PERMISSION_DENIED`、错误统一带 `details`（stage + status）、输入自动 trim、`select`/`drop` 不传 `roundId` 时自动解析 `pcid`（学校会报「pcid 为空」）、UA 换成与真机一致的安卓 Chrome Mobile；③ 开学日改用权威周历 `zclist[0].minrq`（公式仅兜底，旧公式早 5 天）。
 > - **v1.0.10（2026-10-14，真实账号实测驱动）**：`getZclistByXnxq` **必须带 `xqid`**——不带只回 `dqzc`，带了才有 `jcsjszList`（作息）、`zclist`（**权威周历**：每周 `minrq/maxrq/rqfw`）、`jsxq`（排课设置）、`kbxssj`。开学日改为优先取 `zclist[0].minrq`（本校第一周不是完整周，旧公式推算出的 08-31 比真实开学日 09-05 **早 5 天**），取不到周历才回退 Date+dqzc 公式；校区 id 由课表页 `xqdm` 缓存，缺时问 `getXqList`。
@@ -74,8 +74,9 @@ npm run plugin -- test cqcvc    # 运行 32 条离线用例
 npm run plugin -- pack cqcvc    # → dist/local.cqcvc-*.eduplugin，导入 App 即可
 ```
 
-> 版本号：项目根 `VERSION` 是唯一来源，格式 `YY.MM.GitHash`；平台清单只接受三段数字，
-> 由 `node tools/version.mjs` 同步为 `YY.MM.N`（N 为同月发布序号）。构建/发布前先跑一次。
+> 版本号：项目根 `VERSION` 是唯一来源，格式 `YY.MM.N`（年.月.月内发布次数），与 `manifest.json` 的 `version` 同值。
+> 构建前跑 `node tools/version.mjs` 初始化或保持当前版本，出包递增用 `node tools/version.mjs --bump`
+> （同月 +1、换月重置为 1）。**短哈希不写进版本号**，只在 GitHub Release 的发布说明里标注对应提交。
 
 ## 📖 使用指南
 
@@ -88,7 +89,7 @@ npm run plugin -- pack cqcvc    # → dist/local.cqcvc-*.eduplugin，导入 App 
 | `npm run plugin -- test cqcvc` | 运行全部离线用例 |
 | `npm run plugin -- pack cqcvc` | 打包安装包（`dist/*.eduplugin`） |
 | `npm run plugin -- source-zip cqcvc` | 生成上传审核用源码 ZIP |
-| `node tools/version.mjs` | 按 `YY.MM.GitHash` 生成 `VERSION`，并同步清单 `version` 为 `YY.MM.N` |
+| `node tools/version.mjs` | 生成 `VERSION`（`YY.MM.N`）并同步清单 `version`；加 `--bump` 递增发布次数 |
 
 ### 真实协议探测（可选）
 
@@ -145,7 +146,7 @@ node tools/live-probe.mjs --analyze ./credentials.env
   2. 真实协议验证通过（2026-12-15，课表逐周并集 66/66 单元、周次与已选课程 `sksjdd` 29/29 吻合，端到端登录→课表→作息→成绩→考试跑通）
   3. 真机主界面登录成功（2026-09-23，日志证据：单次绑定、零超时）
   4. 真机全套验收通过（2026-09-24，课表/成绩/考试三页与会话全部正常）
-  5. **待验收**：26.12.1 的课表周次修复尚未导入 App 真机确认
+  5. **待验收**：26.12.1 起的课表周次修复尚未导入 App 真机确认
 - 📜 本项目仅供学习与个人使用，请遵守学校规定与相关法律法规
 
 ## 🙏 致谢
