@@ -365,52 +365,45 @@ export default {
       if(!scR.ok)return{ok:false,error:scR.error};
       const payload=scR.payload;
       if(Number(payload?.ret)!==0)return err('VALIDATION_FAILED',String(payload?.msg||'课表获取失败'));
-      const skCells:{day:number;period:number;kcmc:string;room:string;weeks:number[]}[]=[];
-      try{
-        const pageRes=await s.http({url:`${ORIGIN}/admin/pkgl/xskb/queryKbForXsd?xnxq=${encodeURIComponent(a.termId)}&zxzc=&zdzc=&xskbxslx=0`,method:'GET',purpose:'query',headers:{'Accept':'text/html'}});
-        const hiddenValue=(id:string):string=>{
-          const tags=pageRes.body.match(/<input[^>]*>/gi)??[];
-          for(const tag of tags){
-            if(new RegExp(`id=["']${id}["']`,'i').test(tag)){
-              const v=/value=["']([^"']*)["']/.exec(tag);
-              if(v)return v[1];
-            }
-          }
-          return'';
-        };
-        const xhid=hiddenValue('xhid');
-        if(xhid){
-          const xqdm=hiddenValue('xqdm');
-          if(xqdm)await s.state.set('cqcvc.xqdm',xqdm);
-          const skR=await fetchJson(s,{url:`${ORIGIN}/admin/pkgl/xskb/sdpkkbList?xnxq=${encodeURIComponent(a.termId)}&xhid=${encodeURIComponent(xhid)}&xqdm=${encodeURIComponent(xqdm)}&zdzc=&zxzc=&xskbxslx=0`,method:'GET',purpose:'query',headers:AJAX_HEADERS});
-          if(skR.ok&&Array.isArray(skR.payload?.data)){
-            for(const row of skR.payload.data){
-              const day=Number(row?.xingqi);
-              const period=Number(row?.djc);
-              const kcmc=String(row?.kcmc??'').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').trim();
-              if(!Number.isFinite(day)||day<1||day>7||!Number.isFinite(period)||period<1||!kcmc)continue;
-              const room=String(row?.croommc??'').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').trim();
-              skCells.push({day,period,kcmc,room,weeks:parseWeeks(row?.zcstr??row?.zc,maxWeeks)});
+      /** 周次源：排课模块（/admin/pkgl/xskb/*，含原先的 sdpkkbList）对学生账号一律 400「Student Access Denied」，
+       * 只剩 getXsdSykb 的 zc 参数可用——带 zc=N 只返回第 N 周要上的课，逐周取并集即真实周次
+       * （实测 20 周并集与全量单元 66/66 完全一致，且与已选课程查询 sksjdd 的周次逐条吻合）。
+       * 任一周期取数失败就整体回退全学期：宁可多显示，也不要因缺周而漏课。 */
+      const cellKey=(day:number,period:number,name:string,teacher:string,location:string):string=>[day,period,name,teacher,location].join('\u0001');
+      const weeksByCell=new Map<string,number[]>();
+      let weeksReliable=true;
+      const collectWeek=(zc:number,replyPayload:any):void=>{
+        const weekBlocks=replyPayload?.data?.jcKcxx;
+        if(!Array.isArray(weekBlocks)){weeksReliable=false;return;}
+        for(const weekBlock of weekBlocks){
+          const period=Number(weekBlock?.jc);
+          if(!Number.isFinite(period))continue;
+          const weekDays=weekBlock?.kbxx;
+          if(!Array.isArray(weekDays))continue;
+          for(const weekDay of weekDays){
+            const day=Number(weekDay?.yzxq);
+            if(!Number.isFinite(day))continue;
+            const weekCells=weekDay?.kcxx;
+            if(!Array.isArray(weekCells))continue;
+            for(const weekCell of weekCells){
+              const name=String(weekCell?.kcmc??'').trim();
+              if(!name||name==='-')continue;
+              const key=cellKey(day,period,name,String(weekCell?.teacher??'').trim(),String(weekCell?.classroom??'').trim());
+              const arr=weeksByCell.get(key);
+              if(arr)arr.push(zc);else weeksByCell.set(key,[zc]);
             }
           }
         }
-      }catch{/* 周次源不可用 → 各单元回退全学期 */}
-      const normRoom=(v:string):string=>v.replace(/\s+/g,'').replace(/（/g,'(').replace(/）/g,')').toLowerCase();
-      /** 把周次源行贴到网格单元：教室优先——同一格可能有多行（不同教室、不同周次），先到先得会静默丢行。
-       * 实测案例：周四第1-2节高数 文华楼125=第15-18周、文华楼521=第4-5周，旧算法取到125行就丢掉521行，第4周课程被漏排。
-       * 流程：候选（同星期、剥壳同名、起始节≤目标节）→ 教室命中时收窄到该教室 → 取起始节最大者 → 同起始节多行周次取并集。 */
-      const weeksFor=(day:number,period:number,kcmc:string,location:string):number[]|null=>{
-        const cands=skCells.filter(c=>c.day===day&&c.kcmc===kcmc&&c.period<=period);
-        if(!cands.length)return null;
-        const nr=normRoom(location);
-        const roomHit=nr?cands.filter(c=>normRoom(c.room)===nr):[];
-        const pool=roomHit.length?roomHit:cands;
-        let maxP=0;
-        for(const c of pool)if(c.period>maxP)maxP=c.period;
-        const set=new Set<number>();
-        for(const c of pool)if(c.period===maxP)for(const w of c.weeks)set.add(w);
-        return Array.from(set).sort((x,y)=>x-y);
       };
+      try{
+        for(let zc=1;zc<=maxWeeks;zc++){
+          const reply=await fetchJson(s,{url:SCHEDULE_URL,method:'POST',purpose:'query',headers:AJAX_HEADERS,form:{zc:String(zc)}});
+          if(!reply.ok||Number(reply.payload?.ret)!==0){weeksReliable=false;break;}
+          collectWeek(zc,reply.payload);
+          if(!weeksReliable)break;
+        }
+      }catch{weeksReliable=false;}
+      if(!weeksReliable)weeksByCell.clear();
       const drafts:Array<Omit<ScheduleEntry,'id'>>=[];
       const blocks=payload?.data?.jcKcxx;
       if(Array.isArray(blocks)){
@@ -429,7 +422,7 @@ export default {
               if(!name||name==='-')continue;
               const teacher=String(course?.teacher??'').trim();
               const location=String(course?.classroom??'').trim();
-              const weeks=weeksFor(day,period,name,location)??parseWeeks(course?.zcstr??dayBlock?.zcstr??block?.zcstr,maxWeeks);
+              const weeks=weeksByCell.get(cellKey(day,period,name,teacher,location))??parseWeeks(course?.zcstr??dayBlock?.zcstr??block?.zcstr,maxWeeks);
               const draft:Omit<ScheduleEntry,'id'>={name,day,startPeriod:period,endPeriod:period,weeks};
               if(teacher)draft.teacher=teacher;
               if(location)draft.location=location;

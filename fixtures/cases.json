@@ -357,31 +357,223 @@
           "status": 200,
           "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
           "headers": {"Content-Type": "application/json"},
-          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\",\"zcstr\":\"1-8周,10\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\",\"zcstr\":\"1-8周,10\"}]}]},{\"jc\":\"3\",\"kssj\":\"10:30\",\"jssj\":\"11:15\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"大学英语\",\"teacher\":\"李老师\",\"classroom\":\"外语楼201\"}]}]},{\"jc\":\"5\",\"kssj\":\"14:00\",\"jssj\":\"14:45\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"-\",\"teacher\":\"-\",\"classroom\":\"-\"}]},{\"yzxq\":\"3\",\"kcxx\":[{\"kcmc\":\"大学体育\",\"teacher\":\"张老师\",\"classroom\":\"田径场\",\"zcstr\":\"1-16周\"}]}]}]}}"
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"3\",\"kssj\":\"10:30\",\"jssj\":\"11:15\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"大学英语\",\"teacher\":\"李老师\",\"classroom\":\"外语楼201\"}]}]},{\"jc\":\"5\",\"kssj\":\"14:00\",\"jssj\":\"14:45\",\"kbxx\":[{\"yzxq\":\"3\",\"kcxx\":[{\"kcmc\":\"大学体育\",\"teacher\":\"张老师\",\"classroom\":\"田径场\"}]}]}]}}"
         }
       },
       {
-        "url": "https://jw.cqcvc.edu.cn/admin/pkgl/xskb/queryKbForXsd?xnxq=2026-2027-1&zxzc=&zdzc=&xskbxslx=0",
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
         "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
-        "method": "GET",
+        "method": "POST",
         "response": {
           "status": 200,
-          "url": "https://jw.cqcvc.edu.cn/admin/pkgl/xskb/queryKbForXsd?xnxq=2026-2027-1&zxzc=&zdzc=&xskbxslx=0",
-          "headers": {"Content-Type": "text/html"},
-          "body": "<html><body><input type=\"hidden\" id=\"xnxq\" value=\"2026-2027-1\"/><input value=\"fixture-xhid-aaaaaaaaaaaaaaaa\" id=\"xhid\" type=\"hidden\"/><input type=\"hidden\" id=\"xqdm\" value=\"00001\"/></body></html>"
-        }
-      },
-      {
-        "url": "https://jw.cqcvc.edu.cn/admin/pkgl/xskb/sdpkkbList?xnxq=2026-2027-1&xhid=fixture-xhid-aaaaaaaaaaaaaaaa&xqdm=00001&zdzc=&zxzc=&xskbxslx=0",
-        "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
-        "method": "GET",
-        "response": {
-          "status": 200,
-          "url": "https://jw.cqcvc.edu.cn/admin/pkgl/xskb/sdpkkbList?xnxq=2026-2027-1&xhid=fixture-xhid-aaaaaaaaaaaaaaaa&xqdm=00001&zdzc=&zxzc=&xskbxslx=0",
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
           "headers": {"Content-Type": "application/json"},
-          "body": "{\"ret\":0,\"msg\":\"操作成功\",\"data\":[{\"xingqi\":\"1\",\"djc\":\"1\",\"kcmc\":\"<a>高等数学</a>\",\"zcstr\":\"4,5,9,10,11,12,13,14\",\"zc\":\"4-5,9-14\"},{\"xingqi\":\"1\",\"djc\":\"3\",\"kcmc\":\"大学英语\",\"zcstr\":\"1,2,3,4,5\",\"zc\":\"1-5\"},{\"xingqi\":\"3\",\"djc\":\"5\",\"kcmc\":\"大学体育\",\"zcstr\":\"1,2,3\",\"zc\":\"1-3\"}]}"
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"3\",\"kssj\":\"10:30\",\"jssj\":\"11:15\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"大学英语\",\"teacher\":\"李老师\",\"classroom\":\"外语楼201\"}]}]},{\"jc\":\"5\",\"kssj\":\"14:00\",\"jssj\":\"14:45\",\"kbxx\":[{\"yzxq\":\"3\",\"kcxx\":[{\"kcmc\":\"大学体育\",\"teacher\":\"张老师\",\"classroom\":\"田径场\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"3\",\"kssj\":\"10:30\",\"jssj\":\"11:15\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"大学英语\",\"teacher\":\"李老师\",\"classroom\":\"外语楼201\"}]}]},{\"jc\":\"5\",\"kssj\":\"14:00\",\"jssj\":\"14:45\",\"kbxx\":[{\"yzxq\":\"3\",\"kcxx\":[{\"kcmc\":\"大学体育\",\"teacher\":\"张老师\",\"classroom\":\"田径场\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"3\",\"kssj\":\"10:30\",\"jssj\":\"11:15\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"大学英语\",\"teacher\":\"李老师\",\"classroom\":\"外语楼201\"}]}]},{\"jc\":\"5\",\"kssj\":\"14:00\",\"jssj\":\"14:45\",\"kbxx\":[{\"yzxq\":\"3\",\"kcxx\":[{\"kcmc\":\"大学体育\",\"teacher\":\"张老师\",\"classroom\":\"田径场\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"3\",\"kssj\":\"10:30\",\"jssj\":\"11:15\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"大学英语\",\"teacher\":\"李老师\",\"classroom\":\"外语楼201\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"3\",\"kssj\":\"10:30\",\"jssj\":\"11:15\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"大学英语\",\"teacher\":\"李老师\",\"classroom\":\"外语楼201\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
         }
       }
     ],
@@ -413,6 +605,18 @@
     },
     "http": [
       {
+        "url": "https://jw.cqcvc.edu.cn/admin/api/jcsj/xqsj/getXqList",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "GET",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/api/jcsj/xqsj/getXqList",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":\"00001\",\"xqmc\":\"永川\"}]}"
+        }
+      },
+      {
         "url": "https://jw.cqcvc.edu.cn/admin/api/getZclistByXnxq?xnxq=2026-2027-1&role=&userId=&xqid=00001",
         "purpose": "query",
         "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
@@ -420,10 +624,7 @@
         "response": {
           "status": 200,
           "url": "https://jw.cqcvc.edu.cn/admin/api/getZclistByXnxq?xnxq=2026-2027-1&role=&userId=&xqid=00001",
-          "headers": {
-            "Content-Type": "application/json",
-            "Date": "Wed, 23 Sep 2026 06:00:00 GMT"
-          },
+          "headers": {"Content-Type": "application/json", "Date": "Wed, 23 Sep 2026 06:00:00 GMT"},
           "body": "{\"ret\":0,\"data\":{\"jcsjszList\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"09:05\",\"xnxq\":\"2026-2027-1\",\"xqid\":\"00001\"},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"xnxq\":\"2026-2027-1\",\"xqid\":\"00001\"},{\"jc\":\"3\",\"kssj\":\"10:30\",\"jssj\":\"11:15\",\"xnxq\":\"2026-2027-1\",\"xqid\":\"00001\"},{\"jc\":\"4\",\"kssj\":\"11:25\",\"jssj\":\"12:10\",\"xnxq\":\"2026-2027-1\",\"xqid\":\"00001\"},{\"jc\":\"5\",\"kssj\":\"14:00\",\"jssj\":\"14:45\",\"xnxq\":\"2026-2027-1\",\"xqid\":\"00001\"},{\"jc\":\"6\",\"kssj\":\"14:55\",\"jssj\":\"15:40\",\"xnxq\":\"2026-2027-1\",\"xqid\":\"00001\"},{\"jc\":\"7\",\"kssj\":\"16:10\",\"jssj\":\"16:55\",\"xnxq\":\"2026-2027-1\",\"xqid\":\"00001\"},{\"jc\":\"8\",\"kssj\":\"17:05\",\"jssj\":\"17:50\",\"xnxq\":\"2026-2027-1\",\"xqid\":\"00001\"},{\"jc\":\"9\",\"kssj\":\"19:30\",\"jssj\":\"20:15\",\"xnxq\":\"2026-2027-1\",\"xqid\":\"00001\"},{\"jc\":\"10\",\"kssj\":\"20:25\",\"jssj\":\"21:10\",\"xnxq\":\"2026-2027-1\",\"xqid\":\"00001\"}],\"zclist\":[{\"zc\":\"1\",\"minrq\":\"2026-09-05 00:00:00\",\"maxrq\":\"2026-09-06 00:00:00\",\"rqfw\":\"09.05-09.06\"},{\"zc\":\"2\",\"minrq\":\"2026-09-07 00:00:00\",\"maxrq\":\"2026-09-13 00:00:00\",\"rqfw\":\"09.07-09.13\"},{\"zc\":\"3\",\"minrq\":\"2026-09-14 00:00:00\",\"maxrq\":\"2026-09-20 00:00:00\",\"rqfw\":\"09.14-09.20\"},{\"zc\":\"4\",\"minrq\":\"2026-09-21 00:00:00\",\"maxrq\":\"2026-09-27 00:00:00\",\"rqfw\":\"09.21-09.27\"}],\"jsxq\":{\"xnxq\":\"2026-2027-1\",\"xqid\":\"00001\"},\"dqzc\":\"4\",\"kbxssj\":\"1\"}}"
         }
       }
@@ -496,6 +697,18 @@
     },
     "http": [
       {
+        "url": "https://jw.cqcvc.edu.cn/admin/api/jcsj/xqsj/getXqList",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "GET",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/api/jcsj/xqsj/getXqList",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":\"00001\",\"xqmc\":\"永川\"}]}"
+        }
+      },
+      {
         "url": "https://jw.cqcvc.edu.cn/admin/api/getZclistByXnxq?xnxq=2026-2027-1&role=&userId=&xqid=00001",
         "purpose": "query",
         "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
@@ -503,10 +716,7 @@
         "response": {
           "status": 200,
           "url": "https://jw.cqcvc.edu.cn/admin/api/getZclistByXnxq?xnxq=2026-2027-1&role=&userId=&xqid=00001",
-          "headers": {
-            "Content-Type": "application/json",
-            "Date": "Wed, 23 Sep 2026 06:00:00 GMT"
-          },
+          "headers": {"Content-Type": "application/json", "Date": "Wed, 23 Sep 2026 06:00:00 GMT"},
           "body": "{\"ret\":0,\"data\":{\"dqzc\":\"4\"}}"
         }
       }
@@ -1378,27 +1588,219 @@
         }
       },
       {
-        "url": "https://jw.cqcvc.edu.cn/admin/pkgl/xskb/queryKbForXsd?xnxq=2026-2027-1&zxzc=&zdzc=&xskbxslx=0",
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
         "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
-        "method": "GET",
+        "method": "POST",
         "response": {
           "status": 200,
-          "url": "https://jw.cqcvc.edu.cn/admin/pkgl/xskb/queryKbForXsd?xnxq=2026-2027-1&zxzc=&zdzc=&xskbxslx=0",
-          "headers": {"Content-Type": "text/html"},
-          "body": "<html><body><input type=\"hidden\" id=\"xnxq\" value=\"2026-2027-1\"/><input value=\"fixture-xhid-aaaaaaaaaaaaaaaa\" id=\"xhid\" type=\"hidden\"/><input type=\"hidden\" id=\"xqdm\" value=\"00001\"/></body></html>"
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
         }
       },
       {
-        "url": "https://jw.cqcvc.edu.cn/admin/pkgl/xskb/sdpkkbList?xnxq=2026-2027-1&xhid=fixture-xhid-aaaaaaaaaaaaaaaa&xqdm=00001&zdzc=&zxzc=&xskbxslx=0",
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
         "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
-        "method": "GET",
+        "method": "POST",
         "response": {
           "status": 200,
-          "url": "https://jw.cqcvc.edu.cn/admin/pkgl/xskb/sdpkkbList?xnxq=2026-2027-1&xhid=fixture-xhid-aaaaaaaaaaaaaaaa&xqdm=00001&zdzc=&zxzc=&xskbxslx=0",
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
           "headers": {"Content-Type": "application/json"},
-          "body": "{\"ret\":0,\"msg\":\"操作成功\",\"data\":[{\"xingqi\":\"4\",\"djc\":\"1\",\"kcmc\":\"<a>高等数学</a>\",\"croommc\":\"<a>文华楼125</a>\",\"zcstr\":\"15,16,17,18\",\"zc\":\"15-18\"},{\"xingqi\":\"4\",\"djc\":\"1\",\"kcmc\":\"<a>高等数学</a>\",\"croommc\":\"<a>文华楼521</a>\",\"zcstr\":\"4,5\",\"zc\":\"4-5\"},{\"xingqi\":\"4\",\"djc\":\"2\",\"kcmc\":\"<a>高等数学</a>\",\"croommc\":\"<a>文华楼125</a>\",\"zcstr\":\"15,16,17,18\",\"zc\":\"15-18\"},{\"xingqi\":\"4\",\"djc\":\"2\",\"kcmc\":\"<a>高等数学</a>\",\"croommc\":\"<a>文华楼521</a>\",\"zcstr\":\"4,5\",\"zc\":\"4-5\"}]}"
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"4\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"周老师\",\"classroom\":\"文华楼521\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"4\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"周老师\",\"classroom\":\"文华楼521\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"4\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"周老师\",\"classroom\":\"文华楼521\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"4\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"周老师\",\"classroom\":\"文华楼521\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"4\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"周老师\",\"classroom\":\"文华楼125\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"4\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"周老师\",\"classroom\":\"文华楼125\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"4\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"周老师\",\"classroom\":\"文华楼125\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"4\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"周老师\",\"classroom\":\"文华楼125\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"4\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"周老师\",\"classroom\":\"文华楼125\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"4\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"周老师\",\"classroom\":\"文华楼125\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"4\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"周老师\",\"classroom\":\"文华楼125\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"4\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"周老师\",\"classroom\":\"文华楼125\"}]}]}]}}"
         }
       }
     ],
@@ -1410,6 +1812,112 @@
         "entries": [
           {"id": "e1", "name": "高等数学", "day": 4, "startPeriod": 1, "endPeriod": 2, "weeks": [15, 16, 17, 18], "teacher": "周老师", "location": "文华楼125"},
           {"id": "e2", "name": "高等数学", "day": 4, "startPeriod": 1, "endPeriod": 2, "weeks": [4, 5], "teacher": "周老师", "location": "文华楼521"}
+        ]
+      }
+    }
+  },
+  {
+    "name": "schedule-weeks-unavailable",
+    "operation": "study.schedule",
+    "args": {"termId": "2026-2027-1"},
+    "http": [
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getCurrentPkZc",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "GET",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getCurrentPkZc",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\"]}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 200,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "application/json"},
+          "body": "{\"ret\":0,\"msg\":\"获取成功\",\"data\":{\"sjk\":[],\"kbxjxsmc\":\"1\",\"jcKcxx\":[{\"jc\":\"1\",\"kssj\":\"8:20\",\"jssj\":\"9:05\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"2\",\"kssj\":\"9:15\",\"jssj\":\"10:00\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"高等数学\",\"teacher\":\"王老师\",\"classroom\":\"文华楼101\"}]}]},{\"jc\":\"3\",\"kssj\":\"10:30\",\"jssj\":\"11:15\",\"kbxx\":[{\"yzxq\":\"1\",\"kcxx\":[{\"kcmc\":\"大学英语\",\"teacher\":\"李老师\",\"classroom\":\"外语楼201\"}]}]}]}}"
+        }
+      },
+      {
+        "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+        "purpose": "query",
+        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "method": "POST",
+        "response": {
+          "status": 500,
+          "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
+          "headers": {"Content-Type": "text/html"},
+          "body": "Server Error"
+        }
+      }
+    ],
+    "expect": {
+      "ok": true,
+      "data": {
+        "termId": "2026-2027-1",
+        "maxWeeks": 16,
+        "entries": [
+          {
+            "id": "e1",
+            "name": "高等数学",
+            "day": 1,
+            "startPeriod": 1,
+            "endPeriod": 2,
+            "weeks": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "teacher": "王老师",
+            "location": "文华楼101"
+          },
+          {
+            "id": "e2",
+            "name": "大学英语",
+            "day": 1,
+            "startPeriod": 3,
+            "endPeriod": 3,
+            "weeks": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "teacher": "李老师",
+            "location": "外语楼201"
+          }
         ]
       }
     }

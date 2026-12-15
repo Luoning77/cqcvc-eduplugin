@@ -18,7 +18,7 @@
 |------|------|
 | 🔐 登录认证 | 密码用平台共用 RSA 公钥加密提交，登录页预取 + `302 → /admin` 判定，身份读取失败回退学号 |
 | 🔄 会话校验 | 探测当前学年学期接口，被重定向到登录页即 `SESSION_EXPIRED`；冷、热会话双路径 |
-| 📅 课表 | 解析 10 节次 × 7 天网格，相邻同学时段自动合并；周次取自网页课表同源接口 `sdpkkbList`（**教室优先**连接：同格多教室/多周次行按 `croommc` 归属、同位次多行周次取并集，不丢行；支持 `4-5,9-18` 区间与展开式），周次源不可用时回退全学期 |
+| 📅 课表 | 解析 10 节次 × 7 天网格，相邻同学时段自动合并；课表接口本身不带周次，改为**逐周调用 `getXsdSykb` 的 `zc` 参数**（`zc=N` 只返回第 N 周要上的课）取并集还原真实周次，每格按「星期 + 节次 + 课程 + 教师 + 教室」精确对齐（同格多教室不丢行）；排课模块 `/admin/pkgl/*`（含原 `sdpkkbList`）对学生账号返回 400，任一周取数失败即整体回退全学期 |
 | 🕘 作息表 | **接口动态下发**：取 `getZclistByXnxq` 的 `data.jcsjszList`（按校区 `xqid` + 学期绑定，`kssj`/`jssj` 统一补零成 HH:MM），取不到或请求失败时回退内置 10 节次表（内置表已与真实 `kssj/jssj` 逐节核对一致） |
 | 📚 学期列表 | 解析成绩页 `select#startXnxq` 下拉选项 + 当前学期判定（`2026-2027-1` 形态） |
 | 📊 成绩 | jqGrid 分页、课程性质字典翻译、总学分累计、平均学分绩点（“暂无”自动省略） |
@@ -29,7 +29,7 @@
 
 | 工具 | 说明 |
 |------|------|
-| 离线用例 | 31 条 fixtures，QuickJS 隔离执行、网络全靠有序 mock；覆盖登录成败、会话过期、分页、周次解析、**同格多教室多周次贴合**、**作息动态下发与内置表回退**、**选课六方法（批次/课程/教学班/已选/选课/退课）**、脏数据 |
+| 离线用例 | 32 条 fixtures，QuickJS 隔离执行、网络全靠有序 mock；覆盖登录成败、会话过期、分页、周次解析、**同格多教室多周次贴合**、**逐周取数失败回退全学期**、**作息动态下发与内置表回退**、**选课六方法（批次/课程/教学班/已选/选课/退课）**、脏数据 |
 | 真实协议探测 | `tools/live-probe.mjs`：只读探测脚本，凭据仅本地文件读取，输出脱敏（学号、姓名、Cookie、成绩值一律不打印） |
 | 打包 | `pack` 生成 `.eduplugin` 安装包；`source-zip` 生成审核用源码包 |
 
@@ -51,6 +51,7 @@
 4. 匹配到 `jw.cqcvc.edu.cn` 后，用学号密码登录
 
 > ✅ **当前状态（v1.1.0 / API 3 / SDK 3.6.1）**：
+> - **课表周次源修复（2026-12-15，未发版）**：排课模块 `/admin/pkgl/xskb/*`（含原 `sdpkkbList`、`queryKbForXsd`）现在对整个路径族返回 **400「Student Access Denied」**，旧逻辑拿不到周次就把所有课当成全学期。改为逐周调用 `getXsdSykb` 的 `zc` 参数取并集——真实账号实测 20 周并集与全量单元 **66/66 完全一致**，与已选课程查询 `sksjdd` 的周次 **29/29 逐条吻合**（含单双周、同格多教室、跨学期中途换教室）；离线用例 **32/32**（新增「逐周取数失败 → 全学期回退」1 条）。
 > - **v1.1.0（2026-10-14）**：① **选课整组**——`catalog`←`listV2.mapsList`、`courses`←`listjxbDataV2.initData`、`sections`←`queryChildClassesV2.extend.zjxb`（无子班时即教学班自身）、`enrolled`←已选课程查询 `listYxkc`（实测 17 门）、`select`/`drop`←`xsdXkV2`/`xsdTkV2`（`purpose=mutation`，需用户确认）；② **真机实测修复合集**——登录为三跳链，补 `/frontend` 范围（宿主白名单曾拦下第三跳导致 NETWORK_RETRYABLE）、落地页 5xx 不再判失败、HTTP 403 单独映射 `PERMISSION_DENIED`、错误统一带 `details`（stage + status）、输入自动 trim、`select`/`drop` 不传 `roundId` 时自动解析 `pcid`（学校会报「pcid 为空」）、UA 换成与真机一致的安卓 Chrome Mobile；③ 开学日改用权威周历 `zclist[0].minrq`（公式仅兜底，旧公式早 5 天）。
 > - **v1.0.10（2026-10-14，真实账号实测驱动）**：`getZclistByXnxq` **必须带 `xqid`**——不带只回 `dqzc`，带了才有 `jcsjszList`（作息）、`zclist`（**权威周历**：每周 `minrq/maxrq/rqfw`）、`jsxq`（排课设置）、`kbxssj`。开学日改为优先取 `zclist[0].minrq`（本校第一周不是完整周，旧公式推算出的 08-31 比真实开学日 09-05 **早 5 天**），取不到周历才回退 Date+dqzc 公式；校区 id 由课表页 `xqdm` 缓存，缺时问 `getXqList`。
 > - **v1.0.9（2026-10-14）**：作息表改为**接口动态下发**——`getZclistByXnxq` 的 `data.jcsjszList`（作息按校区 + 学期绑定，接口无数据时回退内置 10 节次表）。同步新增 1 条离线用例（内置表回退）。
@@ -106,7 +107,7 @@ node tools/live-probe.mjs --analyze ./credentials.env
 | `auth.resume` / `auth.refreshCaptcha` | — | 本校不触发验证码/网页续接，返回 `UNSUPPORTED` |
 | `auth.validate` | `GET /admin/xsd/xsdcjcx/getCurrentXnxq` | 重定向登录页即会话过期 |
 | `study.terms` | `GET /admin/xsd/xsdcjcx/qbcjcx` + `getCurrentXnxq` | 学期下拉选项 + 当前学期 |
-| `study.schedule` | `GET getCurrentPkZc` + `POST getXsdSykb`（网格）+ `GET queryKbForXsd` 隐藏域 → `GET sdpkkbList`（真周次） | 周数 + 当前学期课表 + 每门课真实周次（教室优先贴合，同格多教室/多周次行不丢） |
+| `study.schedule` | `GET getCurrentPkZc` + `POST getXsdSykb`（网格）+ `POST getXsdSykb` `zc=1…N`（逐周真周次） | 周数 + 当前学期课表 + 每门课真实周次（逐周并集、按单元格精确对齐；任一周失败回退全学期） |
 | `study.calendar` | `GET getZclistByXnxq?xnxq=…&role=&userId=&xqid=…`（+ `getXqList` 取校区） | 作息 = `data.jcsjszList`（校区 + 学期绑定，缺失回退内置 10 节次）；开学日 = **权威周历 `data.zclist[0].minrq`**，无周历时退回 Date 头 + `dqzc` 公式（仅当前学期） |
 | `study.grades` | `POST /admin/xsd/xsdcjcx/xsdQueryXscjList` + `GET getXspjxfjd` | 成绩分页 + 平均学分绩点 |
 | `study.exams` | `POST /admin/xsd/kwglXsdKscx/ajaxXsksList` | 考试安排分页 |
