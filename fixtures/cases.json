@@ -697,18 +697,6 @@
     },
     "http": [
       {
-        "url": "https://jw.cqcvc.edu.cn/admin/api/jcsj/xqsj/getXqList",
-        "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
-        "method": "GET",
-        "response": {
-          "status": 200,
-          "url": "https://jw.cqcvc.edu.cn/admin/api/jcsj/xqsj/getXqList",
-          "headers": {"Content-Type": "application/json"},
-          "body": "{\"ret\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":\"00001\",\"xqmc\":\"永川\"}]}"
-        }
-      },
-      {
         "url": "https://jw.cqcvc.edu.cn/admin/api/getZclistByXnxq?xnxq=2026-2027-1&role=&userId=&xqid=00001",
         "purpose": "query",
         "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
