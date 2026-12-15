@@ -66,7 +66,7 @@ node tools/live-probe.mjs --analyze ./credentials.env   # 只分析登录页加�
 
 **版本号**：`VERSION` 是唯一来源，格式 `YY.MM.N`（年.月.月内发布次数），与 `manifest.json` 的 `version` 同值。构建前跑 `node tools/version.mjs` 保持，出包用 `--bump` 递增（同月 +1、换月重置为 1）。短哈希不写进版本号，只在 GitHub Release 说明里标注。
 
-**发布**：改动合入 `main` 且 CI 通过 → `node tools/version.mjs --bump` → 打 tag 并推送（tag 与版本号完全一致，如 `26.12.3`，不加前缀）→ 在 GitHub 发布 Release，`release.yml` 自动跑 check / test / pack 并上传 `cqcvc-<版本号>-android-universal.eduplugin`。
+**发布**：改动合入 `main` 且 CI 通过 → `node tools/version.mjs --bump` → 打 tag 并推送（tag 与版本号完全一致，如 `26.12.3`，不加前缀）→ 在 GitHub 发布 Release，`release.yml` 自动跑 check / test / pack / source-zip，上传安装包 `cqcvc-<版本号>-android-universal.eduplugin` 与审核用源码包 `cqcvc-<版本号>-source.zip`。
 
 **CI**：`.github/workflows/ci.yml` 在推送 `main` 与合并请求时跑 `check` + `test`，纯文档改动按路径跳过。
 

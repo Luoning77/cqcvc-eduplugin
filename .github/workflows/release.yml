@@ -69,18 +69,25 @@ jobs:
         working-directory: ${{ runner.temp }}/starter
         run: npm run plugin -- pack cqcvc
 
-      - name: Name artifact
+      - name: Source archive
+        working-directory: ${{ runner.temp }}/starter
+        run: npm run plugin -- source-zip cqcvc
+
+      - name: Name artifacts
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          source_file="$RUNNER_TEMP/starter/dist/local.cqcvc-$VERSION.eduplugin"
-          target_file="$RUNNER_TEMP/cqcvc-$VERSION-android-universal.eduplugin"
-          mv "$source_file" "$target_file"
+          mv "$RUNNER_TEMP/starter/dist/local.cqcvc-$VERSION.eduplugin" \
+             "$RUNNER_TEMP/cqcvc-$VERSION-android-universal.eduplugin"
+          mv "$RUNNER_TEMP/starter/dist/local.cqcvc-$VERSION-source.zip" \
+             "$RUNNER_TEMP/cqcvc-$VERSION-source.zip"
 
       - name: Upload release asset
         uses: softprops/action-gh-release@v2
         with:
-          files: ${{ runner.temp }}/cqcvc-${{ steps.version.outputs.version }}-android-universal.eduplugin
+          files: |
+            ${{ runner.temp }}/cqcvc-${{ steps.version.outputs.version }}-android-universal.eduplugin
+            ${{ runner.temp }}/cqcvc-${{ steps.version.outputs.version }}-source.zip
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_unmatched_files: true
           body: ${{ steps.version.outputs.version }}+${{ steps.version.outputs.short }}

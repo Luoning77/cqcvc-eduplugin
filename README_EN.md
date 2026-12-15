@@ -66,7 +66,7 @@ node tools/live-probe.mjs --analyze ./credentials.env   # inspect the login page
 
 **Versioning**: `VERSION` is the single source of truth in `YY.MM.N` form (year, month, release count within the month) and always equals `manifest.json`'s `version`. Run `node tools/version.mjs` before a build to keep it, and `--bump` to increment (monthly +1, resets to 1 on a new month). The short hash never enters the version string; it is only shown in the GitHub Release notes.
 
-**Release**: merge into `main` with CI green → `node tools/version.mjs --bump` → tag and push (the tag equals the version exactly, e.g. `26.12.3`, no prefix) → publish a GitHub Release; `release.yml` runs check / test / pack and uploads `cqcvc-<version>-android-universal.eduplugin`.
+**Release**: merge into `main` with CI green → `node tools/version.mjs --bump` → tag and push (the tag equals the version exactly, e.g. `26.12.3`, no prefix) → publish a GitHub Release; `release.yml` runs check / test / pack / source-zip and uploads both `cqcvc-<version>-android-universal.eduplugin` and the review source archive `cqcvc-<version>-source.zip`.
 
 **CI**: `.github/workflows/ci.yml` runs `check` + `test` on pushes to `main` and on pull requests, skipping documentation-only changes.
 
