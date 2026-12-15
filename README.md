@@ -91,6 +91,13 @@ npm run plugin -- pack cqcvc    # → dist/local.cqcvc-*.eduplugin，导入 App 
 | `npm run plugin -- source-zip cqcvc` | 生成上传审核用源码 ZIP |
 | `node tools/version.mjs` | 生成 `VERSION`（`YY.MM.N`）并同步清单 `version`；加 `--bump` 递增发布次数 |
 
+### 发布
+
+1. 改动合入 `main`，CI（`check` + `test`）通过
+2. `node tools/version.mjs --bump` 递增版本号（同月 +1、换月重置为 1），提交 `VERSION` 与 `manifest.json`
+3. 打 tag 并推送，**tag 与版本号完全一致、不加前缀**：`git tag 26.12.2 && git push origin 26.12.2`
+4. 在 GitHub 发布 Release → `release.yml` 自动跑 check / test / pack，上传 `cqcvc-<版本号>-android-universal.eduplugin`，发布说明即 `版本号+短哈希`（如 `26.12.3+123asd1`）
+
 ### 真实协议探测（可选）
 
 ```bash

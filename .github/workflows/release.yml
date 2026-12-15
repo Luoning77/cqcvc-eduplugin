@@ -10,45 +10,48 @@ permissions:
 env:
   STARTER_URL: https://plugins.hidisiwa.xyz/downloads/plugin-starter-v3.zip
 
+concurrency:
+  group: release-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
     steps:
       - uses: actions/checkout@v5
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Get version
+      - name: Resolve version and commit
         id: version
-        shell: bash
+        env:
+          TAG: ${{ github.event.release.tag_name }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Tag '$GITHUB_REF_NAME' is not vX.Y.Z" >&2
+          if ! [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Tag '$TAG' 与版本号不一致：必须是 26.12.2 这种形式，不加 v 前缀" >&2
             exit 1
           fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "version=$TAG" >> "$GITHUB_OUTPUT"
+          echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
-      - name: Sync manifest version
-        shell: bash
+      - name: Write VERSION
         env:
           VERSION: ${{ steps.version.outputs.version }}
+        run: printf '%s\n' "$VERSION" > VERSION
+
+      - name: Sync manifest version from VERSION
         run: |
-          node -e 'const fs=require("fs");const m=JSON.parse(fs.readFileSync("manifest.json","utf8"));m.version=process.env.VERSION;fs.writeFileSync("manifest.json",JSON.stringify(m,null,2)+"\n")'
+          node -e 'const fs=require("fs");const v=fs.readFileSync("VERSION","utf8").trim();const m=JSON.parse(fs.readFileSync("manifest.json","utf8"));m.version=v;fs.writeFileSync("manifest.json",JSON.stringify(m,null,2)+"\n")'
 
       - name: Download development suite
-        shell: bash
         run: |
           curl -fsSL -o "$RUNNER_TEMP/starter.zip" "$STARTER_URL"
           mkdir -p "$RUNNER_TEMP/starter"
           unzip -q "$RUNNER_TEMP/starter.zip" -d "$RUNNER_TEMP/starter"
-          cp -R "$GITHUB_WORKSPACE" "$RUNNER_TEMP/starter/plugins/cqcvc"
+          mkdir -p "$RUNNER_TEMP/starter/plugins/cqcvc"
+          rsync -a --exclude '.git' --exclude '.github' "$GITHUB_WORKSPACE/" "$RUNNER_TEMP/starter/plugins/cqcvc/"
 
       - name: Install suite dependencies
         working-directory: ${{ runner.temp }}/starter
@@ -66,9 +69,18 @@ jobs:
         working-directory: ${{ runner.temp }}/starter
         run: npm run plugin -- pack cqcvc
 
-      - name: Upload Release Asset
+      - name: Name artifact
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          source_file="$RUNNER_TEMP/starter/dist/local.cqcvc-$VERSION.eduplugin"
+          target_file="$RUNNER_TEMP/cqcvc-$VERSION-android-universal.eduplugin"
+          mv "$source_file" "$target_file"
+
+      - name: Upload release asset
         uses: softprops/action-gh-release@v2
         with:
-          files: ${{ runner.temp }}/starter/dist/local.cqcvc-${{ steps.version.outputs.version }}.eduplugin
+          files: ${{ runner.temp }}/cqcvc-${{ steps.version.outputs.version }}-android-universal.eduplugin
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_unmatched_files: true
+          body: ${{ steps.version.outputs.version }}+${{ steps.version.outputs.short }}
