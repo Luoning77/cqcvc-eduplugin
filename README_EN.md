@@ -13,7 +13,7 @@ The college runs the **Chaoxing integrated academic system** (`jw.cqcvc.edu.cn`)
 | Feature | Details |
 | --- | --- |
 | Sign in | Password encrypted with the platform-wide RSA public key, success judged by `302 → /admin`; falls back to the student ID when the identity call fails |
-| Terms | Parsed from the grade page's term dropdown and displayed as “2026-2027 第一学期”; `id` uses the same friendly form, and the plugin maps it back to the school's raw term code when calling the API |
+| Terms | Parsed from the grade page's term dropdown and displayed as “2026-2027 第一学期”; `id` keeps the school's raw code `2026-2027-1`, because the app derives the academic year and semester from it with a regex |
 | Timetable | 10 periods × 7 days grid with adjacent periods merged; **real week ranges** are rebuilt by unioning per-week `getXsdSykb` calls, so multiple rooms in one cell and mid-term room changes stay aligned |
 | Class periods | Period times come from `getZclistByXnxq` (bound to campus + term); falls back to the built-in 10-period table |
 | Grades | Pagination, course-nature translation, total credits, GPA |
