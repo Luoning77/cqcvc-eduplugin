@@ -1,13 +1,4 @@
 #!/usr/bin/env node
-/**
- * cqcvc 超星教务 · 真实学校协议探测（只读查询，无任何写入）
- *
- * 用法: node tools/live-probe.mjs [env文件路径]（默认 ./credentials.env）
- * env 文件支持: key=value（username/password/xh/学号/pwd/密码 等）、两行（账号/密码）、单行「账号:密码」
- *
- * 输出纪律: 只打印状态码、路径、字段名、数量、学期代码等结构性结论；
- * 学号、姓名、密码、密文、Cookie 值、成绩值一律不输出。
- */
 import {readFileSync} from 'node:fs';
 import {publicEncrypt, constants} from 'node:crypto';
 
@@ -84,7 +75,7 @@ async function jsonReq(path, {method = 'POST', body, form, headers = {}} = {}) {
   const res = await req(path, {method, body: payload, headers: h});
   const text = await res.text();
   let json = null;
-  try { json = JSON.parse(text); } catch { /* 非 JSON */ }
+  try { json = JSON.parse(text); } catch {}
   return {status: res.status, url: res.url, json, raw: text};
 }
 const fieldKeys = (o) => o && typeof o === 'object' && !Array.isArray(o) ? Object.keys(o).sort().join(',') : String(o);
@@ -101,7 +92,6 @@ if (!cred.username || !cred.password) {
   process.exit(2);
 }
 
-// ---- 1. 登录（先取登录页会话与隐藏字段，再 RSA 提交）----
 console.log('\n[1a] GET /admin/login（先取会话与隐藏字段）');
 const pageRes = await req('/admin/login', {headers: {'User-Agent': UA, Accept: 'text/html,application/xhtml+xml'}});
 const pageHtml = await pageRes.text();
@@ -115,7 +105,6 @@ for (const tag of (pageHtml.match(/<input[^>]*type=["']hidden["'][^>]*>/gi) ?? [
 note('隐藏字段名称', Object.keys(hiddens).join(',') || '(无)');
 note('登录页 Set-Cookie 名称', [...jar.keys()].join(',') || '(无)');
 
-// ---- 1a-分析: 登录页前端加密方式（--analyze 模式只做这里，不消耗登录尝试）----
 if (process.argv.includes('--analyze')) {
   console.log('\n[分析] 登录页加密与表单结构');
   const keyInPage = (pageHtml.match(/MIGf[A-Za-z0-9+/=]{80,}/) ?? [''])[0];
@@ -162,7 +151,7 @@ note('登录响应状态', String(loginRes.status));
 note('登录响应 Location/路径', finalPath);
 note('登录是否被打回登录页', String(isLoginUrl(finalPath)));
 const markers = [...new Set([...loginHtml.matchAll(/用户名或密码错误|密码错误|用户不存在|账号或密码|验证码错误|请输入验证码|已被锁定|已被禁用|jcaptchaError|rememberMe失效|操作频繁|禁止登录|登录失败[^\s<]{0,12}/gi)].map(m => m[0]))];
-note('登录响应错误标记', markers.join(' / ') || '(无)'); 
+note('登录响应错误标记', markers.join(' / ') || '(无)');
 note('Set-Cookie 名称', [...jar.keys()].join(',') || '(无)');
 if (loginRes.status >= 300 && loginRes.status < 400 && loc) {
   await sleep(300);
@@ -172,7 +161,6 @@ if (loginRes.status >= 300 && loginRes.status < 400 && loc) {
 }
 await sleep(300);
 
-// ---- 2. 当前学年学期 ----
 console.log('\n[2] GET getCurrentXnxq');
 const cur = await jsonReq('/admin/xsd/xsdcjcx/getCurrentXnxq', {method: 'GET'});
 note('状态', String(cur.status));
@@ -180,7 +168,6 @@ note('ret', cur.json ? String(cur.json.ret) : '非JSON');
 note('data 形态', typeof cur.json?.data === 'string' && /^\d{4}-\d{4}-\d+$/.test(cur.json.data) ? `${cur.json.data}（YYYY-YYYY-N）` : redact(typeof cur.json?.data === 'string' ? cur.json.data : ''));
 await sleep(300);
 
-// ---- 3. 学期列表 ----
 console.log('\n[3] GET getXqList');
 const terms = await jsonReq('/admin/api/jcsj/xqsj/getXqList', {method: 'GET'});
 note('状态/ret', `${terms.status}/${terms.json ? terms.json.ret : '非JSON'}`);
@@ -192,12 +179,10 @@ note('xqdz 原值与日期提取', termRows.map(t => {
   const v = String(t?.xqdz ?? '');
   const d = v.match(/\d{4}-\d{2}-\d{2}/g);
   return `${v} => ${(d ?? []).join('~') || '无日期'}`;
-  // 学期起止不是个人数据
 }).join(' | '));
 const termIds = termRows.map(t => String(t?.id)).filter(Boolean);
 await sleep(300);
 
-// ---- 4. 排课周次 ----
 console.log('\n[4] GET getCurrentPkZc');
 const pk = await jsonReq('/admin/getCurrentPkZc', {method: 'GET'});
 note('状态/ret', `${pk.status}/${pk.json ? pk.json.ret : '非JSON'}`);
@@ -205,7 +190,6 @@ const pkArr = Array.isArray(pk.json?.data) ? pk.json.data : [];
 note('周次数量/最大值', `${pkArr.length}/${Math.max(0, ...pkArr.map(Number))}`);
 await sleep(300);
 
-// ---- 5. 课表结构（不打印课程内容）----
 console.log('\n[5] POST getXsdSykb（只看结构）');
 const sykb = await jsonReq('/admin/getXsdSykb', {method: 'POST', form: {}, headers: {'User-Agent': UA}});
 note('状态/ret', `${sykb.status}/${sykb.json ? sykb.json.ret : '非JSON'}`);
@@ -240,7 +224,6 @@ note('网格课命中 sjk（课程名+教师对 tmc）', `${hit((g, s) => String
 note('节次真实时间（核对静态作息表）', blocks.map(b => `${b.jc ?? '?'}:${b.kssj ?? '?'}-${b.jssj ?? '?'}`).join(' | '));
 await sleep(300);
 
-// ---- 6. 身份探测 listV2（只看字段是否存在）----
 console.log('\n[6] POST listV2（只看字段存在性）');
 const idp = await jsonReq('/admin/xsd/xk/listV2', {method: 'POST', body: '{}', headers: {'Content-Type': 'application/json', 'User-Agent': UA}});
 note('状态/ret', `${idp.status}/${idp.json ? idp.json.ret : '非JSON'}`);
@@ -248,7 +231,6 @@ note('data 字段', idp.json?.data && typeof idp.json.data === 'object' ? fieldK
 note('xsxh/xsxm 存在性', idp.json?.data ? `xsxh=${'xsxh' in idp.json.data}, xsxm=${'xsxm' in idp.json.data}（值不输出）` : '(无)');
 await sleep(300);
 
-// ---- 7. 成绩接口参数验证 ----
 console.log('\n[7] POST xsdQueryXscjList（学期参数验证）');
 const gradesForm = (start, end) => ({'page.pn': '1', 'page.size': '5', startXnxq: start, endXnxq: end, sort: 'xnxq', order: 'desc'});
 const tryGrade = async (label, start, end) => {
@@ -262,14 +244,13 @@ const tryGrade = async (label, start, end) => {
 };
 const curTermId = termIds.find(id => id === String(cur.json?.data)) ?? termIds[0] ?? '';
 const gA = await tryGrade('用学期列表id', curTermId, curTermId);
-if (!/^\d{3}$/.test(curTermId) && /^\d{3}$/.test(termIds[0] ?? '')) { /* id 本身就是代码，无需备用 */ }
+if (!/^\d{3}$/.test(curTermId) && /^\d{3}$/.test(termIds[0] ?? '')) {}
 else if (!/^\d{3}$/.test(curTermId)) {
   await sleep(300);
   await tryGrade('备用startXnxq=001', '001', '001');
 }
 await sleep(300);
 
-// ---- 8. GPA ----
 console.log('\n[8] GET getXspjxfjd');
 const gpa = await jsonReq('/admin/xsd/xsdzgcjcx/getXspjxfjd', {method: 'GET'});
 note('状态/ret', `${gpa.status}/${gpa.json ? gpa.json.ret : '非JSON'}`);
@@ -278,7 +259,6 @@ note('data 形态', gpa.json && typeof gpa.json.data === 'string'
   : '(非字符串)');
 await sleep(300);
 
-// ---- 9. 考试 ----
 console.log('\n[9] POST ajaxXsksList');
 const examForm = {'queryFields': 'id,kspcmc,xh,xm,kcmc,kssj,jsmc,ksfs,ksxs,zwh,bkcs,bz,rwbz,', '_search': 'false', 'page.size': '5', 'page.pn': '1', 'sort': 'bjdm asc,zwh asc,id', 'order': 'asc'};
 const ex = await jsonReq('/admin/xsd/kwglXsdKscx/ajaxXsksList?gridtype=jqgrid', {method: 'POST', form: examForm});
@@ -287,13 +267,11 @@ note('total/totalPages', ex.json ? `${ex.json.total}/${ex.json.totalPages}` : '-
 const exRows = Array.isArray(ex.json?.results) ? ex.json.results : [];
 note('行字段', exRows[0] ? fieldKeys(exRows[0]) : '(空)');
 
-// ---- 10. 插件 UA 是否过 WAF（真机可行性关键）----
 console.log('\n[10] getCurrentXnxq with plugin UA');
 const uaRes = await req('/admin/xsd/xsdcjcx/getCurrentXnxq', {headers: {'User-Agent': 'ZhengfangAcademicPlugin/1', 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest'}});
 note('插件 UA 请求状态', String(uaRes.status));
 await sleep(300);
 
-// ---- 11. 成绩页框架：找真·学期下拉选项 ----
 console.log('\n[11] GET qbcjcx（成绩页框架，找学期选项）');
 const fr = await req('/admin/xsd/xsdcjcx/qbcjcx', {headers: {'Accept': 'text/html'}});
 const frText = await fr.text();
@@ -307,7 +285,6 @@ const grids = [...frText.matchAll(/url\s*[:=]\s*['"]([^'"]+)['"]/gi)].map(m => m
 note('页面引用的接口', grids.join(', ') || '(无)');
 await sleep(300);
 
-// ---- 12. 选课页学期参数（备选学期来源）----
 console.log('\n[12] GET qbcjcx 之外：学期相关字典探测');
 const dict = await jsonReq('/admin/getDictByGroupCode', {method: 'POST', form: {groupCode: 'xnxq'}});
 note('字典 xnxq 状态/ret', `${dict.status}/${dict.json ? dict.json.ret : '非JSON'}`);
@@ -315,7 +292,6 @@ note('字典 xnxq 形态', Array.isArray(dict.json?.data)
   ? dict.json.data.slice(0, 10).map(d => `${d?.value ?? d?.dm ?? '?'}=${d?.label ?? d?.mc ?? '?'}`).join(' | ')
   : (dict.json?.data && typeof dict.json.data === 'object' ? fieldKeys(dict.json.data) : redact(typeof dict.json?.data === 'string' ? dict.json.data : '')));
 
-// ----13. 课表结构深挖（找周次/当前周的真正出处）----
 console.log('\n[13] POST getXsdSykb（深挖：键树 + 周次样值）');
 const sykbRes = await jsonReq('/admin/getXsdSykb', {method: 'POST', form: {}, headers: {'User-Agent': UA}});
 const REDACT = /kcmc|teacher|classroom|tmc|jxbzc|jsxm|xm$/i;
@@ -360,12 +336,10 @@ if (sykbRes.json) {
 } else console.log(`  HTTP ${sykbRes.status}（被拦或未登录）`);
 await sleep(300);
 
-// ----14. 当前第几周（dqzc）----
 console.log('\n[14] GET getZclistByXnxq（当前第几周）');
 const dq = await req('/admin/api/getZclistByXnxq', {headers: {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json'}});
 try { const p = JSON.parse(await dq.text()); note('dqzc', JSON.stringify(p?.data ?? p)); } catch { note('dqzc', `HTTP ${dq.status} 非JSON`); }
 
-// ----15. 工作台深挖：字符串扫描 + getMenuList 菜单 ----
 console.log('\n[15] GET /admin + getMenuList（菜单与接口字符串扫描）');
 const home = await req('/admin', {headers: {'Accept': 'text/html'}});
 const homeHtml = await home.text();
@@ -407,7 +381,6 @@ for (const url of [...candidates].slice(0, 3)) {
   note('  周次样值', zcVals.slice(0, 15).join(' | ') || '(无)');
 }
 
-// ----17. 课表页真身：queryKbForXsd 的调用方式与响应结构 ----
 console.log('\n[17] queryKbForXsd 深挖');
 const kbPage = await req('/admin/pkgl/xskb/queryKbForXsd', {headers: {'Accept': 'text/html'}});
 const kbHtml = (await kbPage.text()).replace(/\s+/g, ' ');
@@ -436,7 +409,6 @@ if (kb.json) {
   note('zcstr 全量样本(前30)', zcs.slice(0, 30).join(' | ') || '(无)');
 }
 
-// ----18. 真·课表数据源 sdpkkbList ----
 console.log('\n[18] sdpkkbList（真·课表数据源）');
 const kbUrl = '/admin/pkgl/xskb/queryKbForXsd?xnxq=2026-2027-1&zxzc=&zdzc=&xskbxslx=0';
 const kbPage2 = await req(kbUrl, {headers: {'Accept': 'text/html'}});

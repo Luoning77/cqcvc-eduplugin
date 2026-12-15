@@ -11,7 +11,6 @@ const SCHEDULE_URL=`${ORIGIN}/admin/getXsdSykb`;
 const GRADES_URL=`${ORIGIN}/admin/xsd/xsdcjcx/xsdQueryXscjList?fxbz=0&gridtype=jqgrid`;
 const GPA_URL=`${ORIGIN}/admin/xsd/xsdzgcjcx/getXspjxfjd`;
 const EXAMS_URL=`${ORIGIN}/admin/xsd/kwglXsdKscx/ajaxXsksList?gridtype=jqgrid`;
-/* 选课（2026-10-13 专项抓包 + 2026-10-14 真实账号只读实测） */
 const XK_BOOT=`${ORIGIN}/admin/xsd/xk/listV2`;
 const XK_JXB=`${ORIGIN}/admin/xsd/xk/listjxbDataV2`;
 const XK_CHILD=`${ORIGIN}/admin/xsd/xk/queryChildClassesV2`;
@@ -19,16 +18,13 @@ const XK_ENROLLED=`${ORIGIN}/admin/xsd/yxkccx/listYxkc?gridtype=jqgrid&async=1`;
 const XK_SELECT=`${ORIGIN}/admin/xsd/xk/xsdXkV2`;
 const XK_DROP=`${ORIGIN}/admin/xsd/xk/xsdTkV2`;
 
-/** 超星综合教务系统全平台共用的 RSA 公钥（SPKI DER Base64，PKCS1v15）——已与登录页源码核对一致。 */
 const RSA_PUBLIC_KEY='MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCwC58ftEM2SJHu2H/IIF7DfAi74AtaQSXjGy9PWEb5qD2s0+uh+n1YZBEKDBwwLWZL6T2wVC26pGJuniTOPzGxe5ARTwMATsGKkDTKVNNxkZWxZJS8tuxlJoNP9RD5/u9H3wYJKxcv4VsnH1CwFqlEq7NihIjxvwk7F0omsIbphwIDAQAB';
 
 const JSON_HEADERS:Record<string,string>={'X-Requested-With':'XMLHttpRequest','Accept':'application/json','Content-Type':'application/json'};
 const AJAX_HEADERS:Record<string,string>={'X-Requested-With':'XMLHttpRequest','Accept':'application/json'};
 
-/** 课程性质字典（逆向文档第13.1 节，本校专属）。 */
 const KCXZ:Record<string,string>={'01':'公共必修课','02':'第二课堂','03':'学科基础课','04':'专业核心课','05':'专业拓展课','06':'顶岗实习','07':'军训','08':'实习实训','12':'专业基础课','17':'通识选修课','99':'公共选修课'};
 
-/** 本校10 节次作息时间表——已与课表接口返回的 kssj/jssj 实测逐节核对一致。 */
 const PERIODS:{number:number;start:string;end:string}[]=[
   {number:1,start:'08:20',end:'09:05'},
   {number:2,start:'09:15',end:'10:00'},
@@ -42,9 +38,6 @@ const PERIODS:{number:number;start:string;end:string}[]=[
   {number:10,start:'20:25',end:'21:10'}
 ];
 
-/** 由 getZclistByXnxq 的 data.jcsjszList 生成作息表——作息按「校区 xqid + 学期」绑定，
- * 各校/各学期节次数与时间都可能不同，接口下发比内置表可靠；拿不到时上层回退内置表。
- * 实测条目：{"kssj":"8:20","jssj":"9:05","jc":"1","xnxq":"2026-2027-1","xqid":"00001",…}（kssj 不补零，统一补成 HH:MM）。 */
 const readPeriods=(raw:unknown):{number:number;start:string;end:string}[]=>{
   if(!Array.isArray(raw))return[];
   const norm=(t:string):string=>{
@@ -65,8 +58,6 @@ const readPeriods=(raw:unknown):{number:number;start:string;end:string}[]=>{
   return out;
 };
 
-/** 校区 id：作息/周历按「校区 xqid + 学期」绑定，不带 xqid 时 getZclistByXnxq 只回 dqzc（实测）。
- * 优先用课表页隐藏域 xqdm（study.schedule 缓存），否则问 getXqList（实测 1 项：id=00001 永川）。 */
 const readCampusId=async(s:HostSdk):Promise<string>=>{
   const cached=await s.state.get<string>('cqcvc.xqdm');
   if(cached)return cached;
@@ -81,7 +72,6 @@ const readCampusId=async(s:HostSdk):Promise<string>=>{
   }catch{return'';}
 };
 
-/** 选课初始化：listV2 一次带回批次（mapsList，xkgzid 即 pcid）与每批次加密串（pcencs）。 */
 const readSelectionBootstrap=async(s:HostSdk):Promise<{rounds:Round[];pcenc:Record<string,string>;termId:string}|null>=>{
   try{
     const r=await fetchJson(s,{url:XK_BOOT,method:'POST',purpose:'query',headers:JSON_HEADERS});
@@ -103,10 +93,8 @@ const readSelectionBootstrap=async(s:HostSdk):Promise<{rounds:Round[];pcenc:Reco
   }catch{return null;}
 };
 
-/** 选课筛选的 revision（与账号/提供者/批次绑定的不透明串）。 */
 const conflictRevision=(roundId:string)=>`cqcvc-conflict-v1:${roundId}`;
 
-/** 宿主调用 select/drop 时常常只给 sectionId/enrollmentId，不带 roundId —— 此时用 listV2 的当前批次兜底（pcid 必填，学校会报「pcid 为空」）。 */
 const resolveRoundId=async(a:{roundId?:string},s:HostSdk):Promise<string>=>{
   const rid=String(a.roundId??'').trim();
   if(rid)return rid;
@@ -114,7 +102,6 @@ const resolveRoundId=async(a:{roundId?:string},s:HostSdk):Promise<string>=>{
   return boot?.rounds[0]?.id??'';
 };
 
-/** 选课接口一次返回全量（本校单批次 ≤ 几十条），按 SDK 的 Page 协议切页。 */
 const pageOf=<T>(all:T[],q:PageQuery):Page<T>=>{
   const size=q.pageSize&&q.pageSize>0?Math.min(200,Math.floor(q.pageSize)):20;
   const start=q.cursor?Math.max(0,Number(q.cursor)||0):0;
@@ -125,10 +112,8 @@ const pageOf=<T>(all:T[],q:PageQuery):Page<T>=>{
 };
 
 const ok=<T>(data:T):Result<T>=>({ok:true,data});
-// details 供真机诊断：宿主的插件诊断面板只透出错误码（不透出 message），所以把分支名与 HTTP 状态写进 details。
 const err=<T>(code:ErrorCode,message:string,details?:Record<string,string>):Result<T>=>({ok:false,error:details?{code,message,details}:{code,message}});
 
-/** 取 URL 路径（去 query/hash），不依赖 WHATWG URL（沙箱无 DOM 类型）。 */
 const pathOf=(u:string):string=>{
   const i=u.indexOf('://');
   const rest=i>=0?u.slice(i+3):u;
@@ -144,7 +129,6 @@ const headerOf=(res:HttpResponse,name:string):string=>{
   return'';
 };
 
-/** 解析 HTTP Date（RFC1123）——QuickJS 的 Date.parse 只认 ISO8601，必须手写 */
 const parseHttpDate=(s:string):number=>{
   const m=/^(?:\w{3}),?\s*(\d{1,2})\s+(\w{3})\s+(\d{4})\s+(\d{2}):(\d{2}):(\d{2})\s+GMT$/.exec(s.trim());
   if(!m)return NaN;
@@ -173,7 +157,6 @@ const fetchJson=async(s:HostSdk,req:HttpRequest):Promise<JsonReply>=>{
   try{return{ok:true,payload:JSON.parse(res.body),res};}catch{return{ok:false,error:{code:'VALIDATION_FAILED',message:'服务器返回的数据无法识别'}};}
 };
 
-/** 缺省视为全学期：本校课表接口不返回周次，回退即网页端行为 */
 function parseWeeks(raw:unknown,maxWeeks:number):number[]{
   const cap=Math.min(25,Math.max(1,maxWeeks));
   const all=():number[]=>{const out:number[]=[];for(let w=1;w<=cap;w++)out.push(w);return out;};
@@ -204,9 +187,6 @@ function parseWeeks(raw:unknown,maxWeeks:number):number[]{
   return Array.from(set).sort((x,y)=>x-y);
 }
 
-/** 读取本校学生身份：listV2 在非选课期也返回 xsxh / xsxm。
- * 📌 v1.1.0 曾按抓包去掉请求体，真机（App 1.0.120）上无请求体的 POST 拿不到 xsxh → 登录被判 INVALID_CREDENTIALS；
- * 现在三级降级：带 '{}' → 不带请求体 → getXqList 的 currentUserName（实测即学号）兜底。 */
 const readIdentity=async(s:HostSdk):Promise<{studentId:string;studentName:string}|null>=>{
   const fromListV2=async(body:string|undefined):Promise<{studentId:string;studentName:string}|null>=>{
     try{
@@ -238,7 +218,6 @@ const readIdentity=async(s:HostSdk):Promise<{studentId:string;studentName:string
   }catch{return null;}
 };
 
-/** 学期显示名：2026-2027-1 → 2026-2027 第一学期（id 仍用原始 value，接口参数依赖它）。 */
 const formatTermName=(v:string):string=>{
   const m=/^(\d{4}-\d{4})-(\d+)$/.exec(v);
   if(!m)return v;
@@ -276,30 +255,21 @@ const fetchTermItems=async(s:HostSdk):Promise<{ok:true;items:Term[]}|{ok:false;e
 
 export default {
   auth:{
-    /** 先预取登录页——复刻真实浏览器流程（丢弃其响应属正常）。 */
     start:async(a,c,s)=>{
-      // 输入先去掉首尾空白：手机粘贴密码容易带空格，会表现为"密码错误"。
       const username=String(a.username??'').trim();
       const password=String(a.password??'');
       if(!username||!password)return err('VALIDATION_FAILED','请输入学号与密码',{stage:'input',usernameEmpty:String(!username),passwordEmpty:String(!password)});
-      // 预取登录页复刻真实浏览器（响应丢弃属正常）。
-      try{await s.http({url:LOGIN,method:'GET',purpose:'auth',headers:{'Accept':'text/html'}});}catch{/* 预取失败不阻断登录 */}
+      try{await s.http({url:LOGIN,method:'GET',purpose:'auth',headers:{'Accept':'text/html'}});}catch{}
       let enc:string;
       try{enc=await s.crypto.rsaEncrypt(RSA_PUBLIC_KEY,password);}catch{return err('VALIDATION_FAILED','密码加密失败',{stage:'encrypt'});}
       let res:HttpResponse;
       try{
-        // X-Requested-With 与真实可用参考一致（本机脚本用同样报文登录成功）；其余请求头由宿主托管，
-        // SDK 契约只放行 accept / content-type / x-requested-with（referer 需 network.request@4，不为此抬门槛）。
         res=await s.http({url:LOGIN,method:'POST',purpose:'auth',headers:{
           'X-Requested-With':'XMLHttpRequest','Accept':'text/html,application/xhtml+xml,*/*;q=0.8'
         },form:{username,password:enc,jcaptchaCode:'',rememberMe:'1'}});
       }catch{return err('NETWORK_RETRYABLE','登录请求未完成，请稍后重试',{stage:'login.post',failure:'http-threw'});}
-      // 403 刻意不用 NETWORK_RETRYABLE：宿主诊断面板只导出错误码，把 WAF 拒绝单独映射成 PERMISSION_DENIED。
       if(res.status===403)return err('PERMISSION_DENIED','请求被学校防火墙拦截（HTTP 403），请稍后重试',{stage:'login.post',status:'403'});
-      // 被跳回登录页 = 凭据问题（INVALID_CREDENTIALS），不再继续。
       if(res.status>=400&&res.status<500||pointsToLogin(res))return err('INVALID_CREDENTIALS','学号或密码错误（登录请求被跳回登录页）',{stage:'login.post',status:String(res.status),bounced:String(pointsToLogin(res))});
-      // 关键：登录 POST 的 302 已经发出会话 Cookie，落地页 5xx 不等于登录失败 ——
-      // 先试身份，取不回再按 5xx 报错（真机诊断显示正是"登录成功但落地页 5xx"的形态）。
       const identity=await readIdentity(s);
       if(!identity){
         if(res.status>=500)return err('NETWORK_RETRYABLE',`学校服务器暂时不可用（HTTP ${res.status}）`,{stage:'login.post',status:String(res.status)});
@@ -365,10 +335,6 @@ export default {
       if(!scR.ok)return{ok:false,error:scR.error};
       const payload=scR.payload;
       if(Number(payload?.ret)!==0)return err('VALIDATION_FAILED',String(payload?.msg||'课表获取失败'));
-      /** 周次源：排课模块（/admin/pkgl/xskb/*，含原先的 sdpkkbList）对学生账号一律 400「Student Access Denied」，
-       * 只剩 getXsdSykb 的 zc 参数可用——带 zc=N 只返回第 N 周要上的课，逐周取并集即真实周次
-       * （实测 20 周并集与全量单元 66/66 完全一致，且与已选课程查询 sksjdd 的周次逐条吻合）。
-       * 任一周期取数失败就整体回退全学期：宁可多显示，也不要因缺周而漏课。 */
       const cellKey=(day:number,period:number,name:string,teacher:string,location:string):string=>[day,period,name,teacher,location].join('\u0001');
       const weeksByCell=new Map<string,number[]>();
       let weeksReliable=true;
@@ -431,8 +397,6 @@ export default {
           }
         }
       }
-      // 合并连续节次：先按（星期, 课程, 教师, 教室, 周次）分组、组内按起始节排序再并段——
-      // 旧的「挨着上一条就并」依赖全局排序，同节多课（不同教室）交错时会打断合并。
       const merged:Array<Omit<ScheduleEntry,'id'>>=[];
       {
         const groups=new Map<string,Array<Omit<ScheduleEntry,'id'>>>();
@@ -455,10 +419,6 @@ export default {
       return ok<Schedule>({termId:a.termId,maxWeeks,entries});
     },
     calendar:async(a,c,s)=>{
-      // 数据源：getZclistByXnxq?xnxq=&role=&userId=&xqid= —— 实测 data 有 5 个键：
-      //   jcsjszList（校区+学期绑定的节次作息）、zclist（**权威周历**：zc/minrq/maxrq/rqfw）、
-      //   jsxq（排课设置）、dqzc（当前第几周）、kbxssj。不带 xqid 时只回 dqzc，作息与周历都会丢。
-      // 开学日期优先取 zclist[0].minrq（本校第一周不是完整周，见下），缺周历时才退回公式推算。
       const current=await s.state.get<string>('cqcvc.currentTermId');
       const isCurrent=!current||current===a.termId;
       let periods=PERIODS.map(p=>({number:p.number,start:p.start,end:p.end}));
@@ -480,7 +440,6 @@ export default {
             const exact=/^(\d{4}-\d{2}-\d{2})/.exec(first.trim());
             if(exact)startDate=exact[1];
             else{
-              // 兜底公式：开学日 = 服务器本周一 − (dqzc−1) 周——仅当第一周是完整周时准确。
               const dq=Number(data?.dqzc);
               const ms=parseHttpDate(headerOf(res,'Date'));
               if(Number.isFinite(dq)&&dq>=1&&Number.isFinite(ms)){
@@ -493,7 +452,7 @@ export default {
             }
           }
         }
-      }catch{/* 推算失败则不提供 startDate，作息回退内置表 */}
+      }catch{}
       const value:Calendar={termId:a.termId,periods};
       if(startDate)value.startDate=startDate;
       return ok(value);
@@ -548,7 +507,6 @@ export default {
       if(creditsFound)result.totalCredits=String(Number(credits.toFixed(2)));
       return ok(result);
     },
-    /** 该接口无学期参数，返回当前会话可见的全部考试（真实探测 ret=0）。 */
     exams:async(a,c,s)=>{
       const pn=a.cursor?Math.max(1,Number(a.cursor)||1):1;
       const size=a.pageSize&&a.pageSize>0?Math.min(500,Math.floor(a.pageSize)):50;
@@ -581,11 +539,7 @@ export default {
       return ok(out);
     }
   },
-  /** 选课整组（SDK 契约要求 auth/selection 整组替换，六方法齐全）。协议来自 2026-10-13 选课专项抓包 + 2026-10-14 真实账号只读实测。
-   * 映射：Round←listV2.mapsList（xkgzid=pcid）· Course←listjxbDataV2.initData · Section←queryChildClassesV2.extend.zjxb（无子班时即教学班自身）
-   *      · Enrollment←已选课程查询 listYxkc · select/drop←xsdXkV2 / xsdTkV2（purpose=mutation，需用户确认） */
   selection:{
-    /** 可选筛选（App 97+）：学校网页有「过滤冲突教学班」勾选，这里把它做成 App 里的筛选项。 */
     filters:async(a,c,s)=>{
       const boot=await readSelectionBootstrap(s);
       if(!boot)return err('NETWORK_RETRYABLE','选课批次获取失败，请稍后重试');
@@ -606,7 +560,6 @@ export default {
       const boot=await readSelectionBootstrap(s);
       if(!boot)return err('NETWORK_RETRYABLE','选课批次获取失败，请稍后重试');
       const roundId=String(a.roundId??'');
-      // revision 与账号/提供者/批次绑定；过期或跨批次的筛选值必须重新加载（SDK 契约要求）
       if(a.filters&&String(a.filters.revision??'')!==conflictRevision(roundId))return err('PAGE_CHANGED','筛选条件已过期，请重新加载筛选项');
       const form:Record<string,string>={
         from:'jhxk',kcmc:String(a.keyword??''),teacher:String(a.teacher??''),jxbmc:'',
@@ -617,8 +570,6 @@ export default {
       if(!r.ok)return{ok:false,error:r.error};
       if(Number(r.payload?.ret)!==0)return err('VALIDATION_FAILED',String(r.payload?.msg||'课程列表获取失败'));
       const rows=Array.isArray(r.payload?.data?.initData)?r.payload.data.initData:[];
-      // 选课筛选（App 97+ 的 selection.filters）：目前只有「隐藏冲突教学班」，行为与学校网页的同名勾选一致。
-      // sfct 是学校下发的冲突标记（0=未冲突），status 0=未选；只有"未选且冲突"才该被过滤或标注。
       const hideConflict=a.filters?.values?.conflict?.includes('hide')===true;
       const items:Course[]=[];
       for(const row of rows){
@@ -635,7 +586,6 @@ export default {
         const capacity=Number(String(row.yxrl??'').trim());if(Number.isFinite(capacity)&&capacity>0)course.capacity=capacity;
         const selected=Number(String(row.bjrs??'').trim());if(Number.isFinite(selected))course.selected=selected;
         const jxbmc=String(row.jxbmc??'').trim();
-        // SDK 的 Course 没有冲突字段，冲突标记只能拼进 sectionName 才能被 App 显示出来
         if(jxbmc)course.sectionName=conflicted?`${jxbmc}（时间冲突）`:jxbmc;
         items.push(course);
       }
@@ -661,7 +611,6 @@ export default {
           if(items.length)return ok<Page<Section>>({items});
         }
       }
-      // 本校当前批次的教学班没有子班（实测 sfyzjxb 全为 0）→单教学班即课程自身，不再多打一次请求
       return ok<Page<Section>>({items:[{id:String(a.courseId??''),courseId:String(a.courseId??'')}]});
     },
     enrolled:async(a,c,s)=>{
@@ -693,8 +642,6 @@ export default {
       const pcid=await resolveRoundId(a,s);
       if(!pcid)return err('NOT_OPEN','当前没有可操作的选课批次，请稍后再试');
       const jxbid=String(a.sectionId||a.courseId||'');
-      // 冲突二次确认（学校真实协议）：与已报名课程时间冲突时，后端返回 ret=0 + extend.needConfirm=true，
-      // 必须由学生确认后带 sfqc=1 重发才真正选上。不处理会把"待确认"误报成"已选上"。
       const pending=await s.state.get<{jxbid:string;pcid:string}>('cqcvc.pendingConfirm');
       const form:Record<string,string>={jxbid,pcid};
       if(pending&&pending.jxbid===jxbid&&pending.pcid===pcid)form.sfqc='1';

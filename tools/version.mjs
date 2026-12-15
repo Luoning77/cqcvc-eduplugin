@@ -1,10 +1,4 @@
 #!/usr/bin/env node
-/**
- * 版本号生成：唯一来源是 VERSION（YY.MM.GitHash）。
- * 平台的 manifest.version 只接受三段数字（^[0-9]+\.[0-9]+\.[0-9]+$），
- * 因此由本脚本从 VERSION 的 YY.MM 同步生成 YY.MM.N，N 为同月发布序号。
- * 构建/发布前运行：node tools/version.mjs
- */
 import {execFileSync} from 'node:child_process';
 import {readFileSync, writeFileSync} from 'node:fs';
 
