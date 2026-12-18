@@ -166,6 +166,7 @@ type JsonReply={ok:true;payload:any;res:HttpResponse}|{ok:false;error:{code:Erro
 const fetchJson=async(s:HostSdk,req:HttpRequest):Promise<JsonReply>=>{
   let res:HttpResponse;
   try{res=await s.http(req);}catch{return{ok:false,error:{code:'NETWORK_RETRYABLE',message:'网络请求未完成'}};}
+  if(pointsToLogin(res))return{ok:false,error:{code:'SESSION_EXPIRED',message:'登录已失效，请重新登录本校账号'}};
   if(res.status<200||res.status>=300)return{ok:false,error:{code:'NETWORK_RETRYABLE',message:`服务器返回 HTTP ${res.status}`}};
   try{return{ok:true,payload:JSON.parse(res.body),res};}catch{return{ok:false,error:{code:'VALIDATION_FAILED',message:'服务器返回的数据无法识别'}};}
 };
@@ -243,6 +244,7 @@ const fetchTermItems=async(s:HostSdk):Promise<{ok:true;items:Term[]}|{ok:false;e
   let res:HttpResponse;
   try{res=await s.http({url:GRADES_FRAME,method:'GET',purpose:'query',headers:AJAX_HEADERS});}
   catch{return{ok:false,error:{code:'NETWORK_RETRYABLE',message:'网络请求未完成'}};}
+  if(pointsToLogin(res))return{ok:false,error:{code:'SESSION_EXPIRED',message:'登录已失效，请重新登录本校账号'}};
   if(res.status<200||res.status>=300)return{ok:false,error:{code:'NETWORK_RETRYABLE',message:`服务器返回 HTTP ${res.status}`}};
   const html=res.body;
   const select=/<select[^>]*id=["']startXnxq["'][^>]*>([\s\S]*?)<\/select>/i.exec(html);

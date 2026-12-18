@@ -1909,5 +1909,62 @@
         ]
       }
     }
+  },
+  {
+   "name": "terms-session-expired",
+   "operation": "study.terms",
+   "http": [
+    {
+     "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/qbcjcx",
+     "purpose": "query",
+     "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+     "method": "GET",
+     "response": {
+      "status": 200,
+      "url": "https://jw.cqcvc.edu.cn/admin/login",
+      "headers": {
+       "Content-Type": "text/html;charset=UTF-8"
+      },
+      "body": "<html><head><title>登录</title></head><body><form id=\"loginForm\"><input name=\"username\"><input name=\"password\" type=\"password\"></form></body></html>"
+     }
+    }
+   ],
+   "expect": {
+    "ok": false,
+    "error": {
+     "code": "SESSION_EXPIRED",
+     "message": "登录已失效，请重新登录本校账号"
+    }
+   }
+  },
+  {
+   "name": "grades-session-expired",
+   "operation": "study.grades",
+   "args": {
+    "termId": "2026-2027-1"
+   },
+   "http": [
+    {
+     "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/xsdQueryXscjList?fxbz=0&gridtype=jqgrid",
+     "purpose": "query",
+     "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+     "method": "POST",
+     "response": {
+      "status": 200,
+      "url": "https://jw.cqcvc.edu.cn/admin/login",
+      "headers": {
+       "Content-Type": "text/html;charset=UTF-8"
+      },
+      "body": "<html><head><title>登录</title></head><body><form id=\"loginForm\"><input name=\"username\"><input name=\"password\" type=\"password\"></form></body></html>"
+     }
+    }
+   ],
+   "expect": {
+    "ok": false,
+    "error": {
+     "code": "SESSION_EXPIRED",
+     "message": "登录已失效，请重新登录本校账号"
+    }
+   }
   }
 ]
