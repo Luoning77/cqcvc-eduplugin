@@ -138,6 +138,19 @@ const parseHttpDate=(s:string):number=>{
   return Date.UTC(Number(m[3]),mon,Number(m[1]),Number(m[4]),Number(m[5]),Number(m[6]));
 };
 
+const ymdOf=(ms:number):string=>{
+  const d=new Date(ms);
+  const pad=(n:number)=>String(n).padStart(2,'0');
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
+};
+
+const mondayOf=(ymd:string):string=>{
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(ymd);
+  if(!m)return ymd;
+  const ms=Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3]));
+  return ymdOf(ms-((new Date(ms).getUTCDay()+6)%7)*86400000);
+};
+
 const pointsToLogin=(res:HttpResponse):boolean=>{
   if(res.status>=300&&res.status<400){
     const loc=headerOf(res,'location');
@@ -435,19 +448,24 @@ export default {
             if(dynamic.length)periods=dynamic;
           }
           if(isCurrent){
-            const weeks=Array.isArray(data?.zclist)?data.zclist:null;
-            const first=weeks&&weeks.length?String(weeks[0]?.minrq??''): '';
+            const rows:Array<{zc?:unknown;minrq?:unknown}>=Array.isArray(data?.zclist)?data.zclist:[];
+            let earliest:{minrq?:unknown}|null=null;
+            let earliestZc=Number.POSITIVE_INFINITY;
+            for(const row of rows){
+              const zc=Number(row?.zc);
+              if(!Number.isFinite(zc)||zc>=earliestZc)continue;
+              earliestZc=zc;
+              earliest=row;
+            }
+            const first=String(earliest?.minrq??'');
             const exact=/^(\d{4}-\d{2}-\d{2})/.exec(first.trim());
-            if(exact)startDate=exact[1];
+            if(exact)startDate=mondayOf(exact[1]);
             else{
               const dq=Number(data?.dqzc);
               const ms=parseHttpDate(headerOf(res,'Date'));
               if(Number.isFinite(dq)&&dq>=1&&Number.isFinite(ms)){
                 const cn=ms+8*3600*1000;
-                const weekMonday=cn-((new Date(cn).getUTCDay()+6)%7)*86400000-(dq-1)*7*86400000;
-                const d=new Date(weekMonday);
-                const pad=(n:number)=>String(n).padStart(2,'0');
-                startDate=`${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
+                startDate=ymdOf(cn-((new Date(cn).getUTCDay()+6)%7)*86400000-(dq-1)*7*86400000);
               }
             }
           }
