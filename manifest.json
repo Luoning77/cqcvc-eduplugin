@@ -1,7 +1,7 @@
 {
   "id": "local.cqcvc",
   "name": "重庆城市职业学院",
-  "version": "26.12.4",
+  "version": "26.12.6",
   "apiVersion": 3,
   "kind": "independent",
   "capabilities": [
@@ -75,7 +75,7 @@
     "protocol": "https",
     "basePath": "/",
     "academicSystem": "auto",
-    "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36"
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0"
   },
   "files": {},
   "entry": "index.js",

@@ -6,7 +6,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/getCurrentXnxq",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -18,7 +18,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -41,7 +41,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/login",
         "purpose": "auth",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -53,7 +53,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/login",
         "purpose": "auth",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 302,
@@ -65,7 +65,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -91,7 +91,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/login",
         "purpose": "auth",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -105,7 +105,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/login",
         "purpose": "auth",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 302,
@@ -120,7 +120,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -134,7 +134,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -148,7 +148,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/api/jcsj/xqsj/getXqList",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -180,7 +180,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/login",
         "purpose": "auth",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -194,7 +194,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/login",
         "purpose": "auth",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 502,
@@ -208,7 +208,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -254,7 +254,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/login",
         "purpose": "auth",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -266,7 +266,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/login",
         "purpose": "auth",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -297,7 +297,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/qbcjcx",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -309,7 +309,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/getCurrentXnxq",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -339,7 +339,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getCurrentPkZc",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -351,7 +351,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -363,7 +363,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -375,7 +375,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -387,7 +387,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -399,7 +399,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -411,7 +411,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -423,7 +423,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -435,7 +435,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -447,7 +447,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -459,7 +459,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -471,7 +471,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -483,7 +483,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -495,7 +495,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -507,7 +507,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -519,7 +519,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -531,7 +531,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -543,7 +543,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -555,7 +555,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -567,7 +567,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -607,7 +607,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/api/jcsj/xqsj/getXqList",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -619,7 +619,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/api/getZclistByXnxq?xnxq=2026-2027-1&role=&userId=&xqid=00001",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -699,7 +699,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/api/getZclistByXnxq?xnxq=2026-2027-1&role=&userId=&xqid=00001",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -777,7 +777,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/xsdQueryXscjList?fxbz=0&gridtype=jqgrid",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "form": {"page.pn": "1", "page.size": "20", "startXnxq": "2026-2027-1", "endXnxq": "2026-2027-1", "sort": "xnxq", "order": "desc"},
         "response": {
@@ -790,7 +790,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdzgcjcx/getXspjxfjd",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -821,7 +821,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/xsdQueryXscjList?fxbz=0&gridtype=jqgrid",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "form": {"page.pn": "2", "page.size": "20", "startXnxq": "2026-2027-1", "endXnxq": "2026-2027-1", "sort": "xnxq", "order": "desc"},
         "response": {
@@ -834,7 +834,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdzgcjcx/getXspjxfjd",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -854,7 +854,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/kwglXsdKscx/ajaxXsksList?gridtype=jqgrid",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "form": {
           "queryFields": "id,kspcmc,xh,xm,kcmc,kssj,jsmc,ksfs,ksxs,zwh,bkcs,bz,rwbz,",
@@ -891,7 +891,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/kwglXsdKscx/ajaxXsksList?gridtype=jqgrid",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "form": {
           "queryFields": "id,kspcmc,xh,xm,kcmc,kssj,jsmc,ksfs,ksxs,zwh,bkcs,bz,rwbz,",
@@ -925,7 +925,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/getCurrentXnxq",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 302,
@@ -947,7 +947,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -984,7 +984,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -998,7 +998,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listjxbDataV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1056,7 +1056,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1070,7 +1070,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/queryChildClassesV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1110,7 +1110,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/yxkccx/listYxkc?gridtype=jqgrid&async=1&page.pn=1&page.size=50&sort=id&order=asc&_search=false",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -1152,7 +1152,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/xsdXkV2",
         "purpose": "mutation",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "form": {
           "jxbid": "jxb-1",
@@ -1190,7 +1190,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/xsdTkV2",
         "purpose": "mutation",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "form": {
           "jxbid": "jxb-1",
@@ -1227,7 +1227,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/xsdXkV2",
         "purpose": "mutation",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "form": {
           "jxbid": "jxb-7",
@@ -1264,7 +1264,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/xsdXkV2",
         "purpose": "mutation",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "form": {
           "jxbid": "jxb-7",
@@ -1299,7 +1299,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1343,7 +1343,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1357,7 +1357,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listjxbDataV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1434,7 +1434,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1448,7 +1448,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listjxbDataV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1508,7 +1508,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/listV2",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1522,7 +1522,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/xsd/xk/xsdTkV2",
         "purpose": "mutation",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "form": {
           "jxbid": "jxb-9",
@@ -1554,7 +1554,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getCurrentPkZc",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -1566,7 +1566,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1578,7 +1578,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1590,7 +1590,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1602,7 +1602,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1614,7 +1614,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1626,7 +1626,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1638,7 +1638,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1650,7 +1650,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1662,7 +1662,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1674,7 +1674,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1686,7 +1686,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1698,7 +1698,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1710,7 +1710,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1722,7 +1722,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1734,7 +1734,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1746,7 +1746,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1758,7 +1758,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1770,7 +1770,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1782,7 +1782,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1812,7 +1812,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getCurrentPkZc",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "GET",
         "response": {
           "status": 200,
@@ -1824,7 +1824,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 200,
@@ -1836,7 +1836,7 @@
       {
         "url": "https://jw.cqcvc.edu.cn/admin/getXsdSykb",
         "purpose": "query",
-        "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
         "method": "POST",
         "response": {
           "status": 500,
@@ -1917,7 +1917,7 @@
     {
      "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/qbcjcx",
      "purpose": "query",
-     "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
      "method": "GET",
      "response": {
       "status": 200,
@@ -1947,7 +1947,7 @@
     {
      "url": "https://jw.cqcvc.edu.cn/admin/xsd/xsdcjcx/xsdQueryXscjList?fxbz=0&gridtype=jqgrid",
      "purpose": "query",
-     "userAgent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Mobile Safari/537.36",
+     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36 Edg/147.0.0.0",
      "method": "POST",
      "response": {
       "status": 200,
